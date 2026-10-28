@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Syntax Terror</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E6EBEF; --card:#F6F8FA; --ink:#15202B; --muted:#55636F; --line:#B4C0CA;
+  --tape:#F5C400; --tape-ink:#1A1400; --stamp:#B80F1C; --ok:#1B7F4B; --blue:#2347D6;
+  --redact:#0E1318; --redact-ink:#7D8B97; --code-bg:#EDF1F4; --bad-bg:#F9E3E5; --ok-bg:#DDF1E6;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10161C; --card:#18212A; --ink:#E6ECF1; --muted:#93A1AD; --line:#2F3C48;
+    --stamp:#FF6B70; --ok:#4CC38A; --blue:#8AA4FF; --redact:#05080B; --redact-ink:#5E6C78;
+    --code-bg:#111A22; --bad-bg:#3A1A1E; --ok-bg:#14301F; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E6ECF1; --muted:#93A1AD; --line:#2F3C48;
+  --stamp:#FF6B70; --ok:#4CC38A; --blue:#8AA4FF; --redact:#05080B; --redact-ink:#5E6C78;
+  --code-bg:#111A22; --bad-bg:#3A1A1E; --ok-bg:#14301F; color-scheme: dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+*,*::before,*::after{box-sizing:inherit;}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+.tape{height:12px;background:repeating-linear-gradient(-45deg,var(--tape) 0 16px,#14181c 16px 32px);}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 56px;}
+h1,h2,h3{font-family:"Special Elite","Courier New",monospace;font-weight:400;margin:0;line-height:1.15;}
+button{font:inherit;color:inherit;cursor:pointer;}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
+[hidden]{display:none !important;}
+code,pre,input.line{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;}
+
+/* masthead */
+.masthead{display:flex;flex-wrap:wrap;gap:20px 36px;align-items:center;margin-bottom:28px;}
+.stamp{display:inline-block;border:4px solid var(--stamp);color:var(--stamp);padding:6px 18px 4px;font-family:"Special Elite","Courier New",monospace;font-size:clamp(34px,6vw,56px);transform:rotate(-2.5deg);line-height:1.1;}
+.masthead p{margin:0;max-width:44ch;color:var(--muted);font-size:17px;}
+
+/* generic panels */
+.panel{background:var(--card);border:1.5px solid var(--ink);border-radius:3px;padding:18px;}
+.btn{border:1.5px solid var(--ink);background:var(--card);border-radius:3px;padding:10px 16px;font-weight:600;}
+.btn:hover{background:var(--code-bg);}
+.btn.primary{background:var(--tape);color:var(--tape-ink);border-color:#14181c;}
+.btn.primary:hover{filter:brightness(.96);}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.chip{display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 10px;}
+
+/* home */
+.home-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;}
+label.field{display:block;font-weight:600;margin-bottom:6px;}
+input.text{width:100%;max-width:380px;font:inherit;padding:10px 12px;border:1.5px solid var(--ink);border-radius:3px;background:var(--card);color:var(--ink);}
+.err{color:var(--stamp);font-weight:600;min-height:1.5em;margin:6px 0 0;}
+.cases{display:grid;gap:22px;margin-top:20px;}
+.case{position:relative;text-align:left;background:var(--card);border:1.5px solid var(--ink);border-radius:0 3px 3px 3px;padding:20px 18px 16px;margin-top:14px;}
+.case::before{content:attr(data-tab);position:absolute;left:-1.5px;top:-27px;background:var(--ink);color:var(--paper);font-family:"Special Elite","Courier New",monospace;font-size:15px;padding:3px 14px 2px;border-radius:3px 3px 0 0;}
+.case:hover{background:var(--code-bg);}
+.case h3{font-size:24px;margin-bottom:4px;}
+.case p{margin:0;color:var(--muted);}
+.case .meta{margin-top:10px;font-size:14px;color:var(--muted);}
+
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 18px}
+.type{text-align:left;border:1.5px solid var(--ink);background:var(--card);border-radius:3px;padding:10px 12px;display:grid;gap:4px;align-content:start}
+.type b{font-family:"Special Elite","Courier New",monospace;font-weight:400;font-size:20px}
+.type span{font-size:13px;color:var(--muted)}
+.type[aria-pressed="true"]{background:var(--tape);color:var(--tape-ink);border-color:#14181c}
+.type[aria-pressed="true"] span{color:var(--tape-ink)}
+.step-h{font-size:20px;margin:6px 0}
+.nudge{border:1.5px solid var(--stamp);background:var(--bad-bg);padding:10px 12px;margin-bottom:12px;border-radius:3px}
+.nudge .actions{margin-top:8px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:3px;padding:10px 12px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--ink);background:var(--code-bg)}
+@media (max-width:820px){.types{grid-template-columns:minmax(0,1fr)}}
+/* leaderboard */
+.lb h2{font-size:26px;margin-bottom:10px;}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.tabs button{border:1.5px solid var(--line);background:transparent;border-radius:99px;padding:4px 12px;font-size:14px;}
+.tabs button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper);}
+.scroll-x{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:15px;}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;}
+th{font-weight:600;color:var(--muted);}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;}
+tr.me td{background:var(--tape);color:var(--tape-ink);font-weight:600;}
+.sample{color:var(--muted);font-size:12px;margin-left:6px;}
+tr.me .sample{color:var(--tape-ink);}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0;}
+details.team{margin-top:28px;border:1.5px dashed var(--line);border-radius:3px;padding:12px 16px;}
+details.team summary{cursor:pointer;font-weight:600;}
+details.team ul{margin:10px 0 0;padding-left:20px;}
+details.team li{margin-bottom:6px;font-size:14px;}
+details.team code{background:var(--code-bg);padding:1px 5px;border-radius:3px;font-size:13px;}
+
+/* game */
+.game-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start;}
+.topline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px;}
+.topline h2{font-size:26px;}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.stat{border:1.5px solid var(--line);border-radius:3px;padding:6px 10px;}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2;}
+.stat span{font-size:13px;color:var(--muted);}
+.timer{display:flex;align-items:center;gap:10px;}
+.timer .bar{flex:1;height:12px;background:var(--code-bg);border:1.5px solid var(--ink);border-radius:2px;overflow:hidden;}
+.timer .bar i{display:block;height:100%;width:100%;background:var(--ok);transition:width .1s linear;}
+.timer.low .bar i{background:var(--stamp);}
+.timer .secs{font:500 22px "IBM Plex Mono",monospace;min-width:3ch;text-align:right;}
+.timer.low .secs{color:var(--stamp);}
+.steps{display:flex;gap:5px;list-style:none;padding:0;margin:14px 0;}
+.steps li{flex:1;height:26px;border:1.5px solid var(--line);border-radius:2px;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted);}
+.steps li.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);}
+.steps li.bad{background:var(--bad-bg);border-color:var(--stamp);color:var(--stamp);}
+.steps li.now{border-color:var(--ink);color:var(--ink);box-shadow:0 2px 0 var(--ink);}
+.code{background:var(--code-bg);border:1.5px solid var(--line);border-radius:3px;padding:10px 0;font-size:15px;overflow-x:auto;}
+.code .ln{display:flex;white-space:pre;padding:2px 14px 2px 0;border-left:4px solid transparent;}
+.code .ln i{display:inline-block;width:3.2ch;margin:0 12px 0 10px;text-align:right;color:var(--muted);font-style:normal;user-select:none;}
+.code .ln.bug{background:var(--bad-bg);border-left-color:var(--stamp);}
+.prompt-label{font-weight:600;margin:16px 0 6px;}
+input.line{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--ink);border-radius:3px;background:var(--card);color:var(--ink);}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+.hint{margin-top:12px;padding:10px 12px;border-left:4px solid var(--tape);background:var(--code-bg);}
+.hint small{display:block;color:var(--muted);}
+.verdict{font-family:"Special Elite","Courier New",monospace;font-size:28px;margin:0 0 6px;}
+.verdict.ok{color:var(--ok);} .verdict.bad{color:var(--stamp);}
+.expected{background:var(--code-bg);border:1.5px solid var(--line);border-radius:3px;padding:8px 12px;margin:6px 0 10px;white-space:pre-wrap;}
+.fb p{margin:6px 0;}
+
+/* evidence board */
+.board-head{font-size:22px;margin-bottom:10px;}
+.board{position:relative;border:1.5px solid var(--ink);border-radius:2px;overflow:hidden;background:#BFD9EC;line-height:0;}
+.board .photo svg{display:block;width:100%;height:auto;aspect-ratio:5/4;}
+.board .tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);}
+.tile{background:var(--redact);border:1px solid #232d36;display:grid;place-items:center;color:var(--redact-ink);font:12px "Special Elite","Courier New",monospace;transition:opacity .5s ease,transform .5s ease;}
+.tile.gone{opacity:0;transform:scale(.85);pointer-events:none;}
+.clue{margin-top:14px;border:1.5px solid var(--ink);border-radius:3px;background:var(--card);padding:12px 14px;}
+.clue .tag{display:inline-block;background:var(--tape);color:var(--tape-ink);font-family:"Special Elite","Courier New",monospace;font-size:14px;padding:1px 10px;margin-bottom:6px;}
+.clue p{margin:0;}
+.clue.empty p{color:var(--muted);}
+
+/* results */
+.res-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;}
+.big{font:400 clamp(40px,7vw,64px)/1 "Special Elite","Courier New",monospace;margin:6px 0 4px;}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:14px 0;}
+.kv dt{color:var(--muted);} .kv dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;}
+.clue-list{margin:10px 0 0;padding-left:20px;font-size:15px;}
+.clue-list li{margin-bottom:4px;}
+
+@media (max-width:820px){
+  .home-grid,.game-grid,.res-grid{grid-template-columns:minmax(0,1fr);}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important;}
+}
+</style>
+</head>
+<body>
+<div class="tape" aria-hidden="true"></div>
+<main class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <header class="masthead">
+    <h1 class="stamp">Syntax Terror</h1>
+    <p>A programming quiz generator. Pick a test type, pick a topic, beat the clock and climb the leaderboard. In Case Files, every correct fix also pulls a redaction off a hidden meme.</p>
+  </header>
+  <div class="home-grid">
+    <div>
+      <label class="field" for="name">Your name (shown on the leaderboard)</label>
+      <input id="name" class="text" type="text" maxlength="20" autocomplete="off" placeholder="e.g. Mina">
+      <p id="nameErr" class="err" role="alert"></p>
+      <h2 class="step-h">1. Pick a test type</h2>
+      <div id="types" class="types"></div>
+      <h2 class="step-h">2. Pick a topic</h2>
+      <div id="cases" class="cases"></div>
+    </div>
+    <aside class="panel lb">
+      <h2>Leaderboard</h2>
+      <div id="lbTabs" class="tabs"></div>
+      <div id="lbBody" class="scroll-x"></div>
+      <p class="note" id="lbNote"></p>
+    </aside>
+  </div>
+  <p style="margin-top:22px"><span class="chip" id="modeChip">Checking for the Python backend...</span></p>
+  <details class="team">
+    <summary>For the team: connecting the Python backend</summary>
+    <p style="margin:10px 0 0;font-size:14px">This page only draws the interface. In demo mode a small JavaScript stand-in answers these requests so the game is playable today. When a server responds at <code>/api/cases</code>, the page switches to it automatically and the stand-in is never used. Your Python code owns the case data, answer checking, scoring, progress and leaderboard.</p>
+    <ul>
+      <li><code>GET /api/cases</code> returns a list of <code>{id, title, blurb, count, time_limit}</code></li>
+      <li><code>POST /api/start</code> takes <code>{case_id, player}</code> and returns <code>{session_id, total, question}</code>. A question is <code>{index, context[], buggy, indent, time_limit}</code> and never includes the answer.</li>
+      <li><code>POST /api/answer</code> takes <code>{session_id, answer, elapsed_ms, hint_cost_ms, timed_out}</code> and returns <code>{correct, timed_out, expected, explain, points:{base,speed,streak,total}, score, streak, best_streak, tiles_revealed, clue, finished, next_question, summary:{score, correct, total, best_streak, rank}}</code></li>
+      <li><code>POST /api/hint</code> takes <code>{session_id}</code> and returns <code>{hint, cost_seconds}</code></li>
+      <li><code>GET /api/leaderboard?case_id=</code> returns <code>[{rank, player, score, case_id}]</code>. Leave out <code>case_id</code> for all cases.</li>
+    </ul>
+    <p class="note">With Flask, serve this file from the same app (for example from the <code>static</code> folder) so the requests are same-origin. If the page is hosted elsewhere, set <code>API_BASE</code> in the script and enable CORS.</p>
+  </details>
+</section>
+
+<!-- GAME -->
+<section id="game" hidden>
+  <div class="topline">
+    <h2 id="gameTitle" tabindex="-1"></h2>
+    <span class="chip" id="qCount"></span>
+    <button class="btn" id="exitBtn" type="button">Exit to menu</button>
+  </div>
+  <div class="game-grid">
+    <div class="panel">
+      <div class="stats">
+        <div class="stat"><b id="sScore">0</b><span>Score</span></div>
+        <div class="stat"><b id="sStreak">0</b><span>Streak</span></div>
+        <div class="stat" id="tileStat"><b id="sTiles">0 / 10</b><span>Tiles removed</span></div>
+      </div>
+      <div class="timer" id="timer"><div class="bar" aria-hidden="true"><i id="timerBar"></i></div><span class="secs" id="timerSecs">30</span></div>
+      <ol class="steps" id="steps" aria-label="Question progress"></ol>
+
+      <div class="nudge" id="nudge" role="alert" hidden><b>Still there?</b> This question is waiting for an answer. Finish it, or exit to choose another test.<div class="actions"><button class="btn primary" id="stayBtn" type="button">Keep going</button><button class="btn" id="leaveBtn" type="button">Exit to menu</button></div></div>
+      <div id="answerArea">
+        <p class="prompt-label" id="prompt" hidden></p>
+        <div class="code" id="code" role="group" aria-label="Code"></div>
+        <div class="opts" id="opts" hidden></div>
+        <p class="prompt-label" id="inputRow"><label for="answer" id="answerLbl">Type the corrected line</label></p>
+        <input id="answer" class="line" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+        <p class="err" id="answerErr" role="alert"></p>
+        <div class="actions">
+          <button class="btn primary" id="checkBtn" type="button">Check fix</button>
+          <button class="btn" id="hintBtn" type="button">Hint (-5 s)</button>
+        </div>
+        <div class="hint" id="hintBox" hidden></div>
+      </div>
+
+      <div id="feedback" class="fb" aria-live="polite" hidden></div>
+    </div>
+
+    <div id="boardCol">
+      <h3 class="board-head">Evidence board</h3>
+      <div id="gameBoard"></div>
+      <div class="clue empty" id="clueBox" aria-live="polite"><p>Fix a bug to pull off the first redaction.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" hidden>
+  <div class="res-grid">
+    <div>
+      <h2 class="big" id="resTitle" tabindex="-1"></h2>
+      <p id="resSub" style="margin:0;color:var(--muted)"></p>
+      <dl class="kv" id="resStats"></dl>
+      <div class="actions">
+        <button class="btn primary" id="replayBtn" type="button">Replay this set</button>
+        <button class="btn" id="homeBtn" type="button">Choose another test</button>
+      </div>
+      <div class="panel lb" style="margin-top:22px">
+        <h2 style="font-size:22px">Leaderboard for this test type</h2>
+        <div id="resLb" class="scroll-x" style="margin-top:8px"></div>
+      </div>
+    </div>
+    <div id="resBoardCol">
+      <h3 class="board-head">Evidence board</h3>
+      <div id="resBoard"></div>
+      <div class="clue" style="margin-top:14px"><span class="tag">Clues you unlocked</span><ol class="clue-list" id="resClues"></ol></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* =====================================================================
+   SYNTAX TERROR - interface script
+
+   Everything above the line "STAND-IN BACKEND" is interface code: screens,
+   timer, tiles, rendering. It only talks to the game through the Backend
+   adapter, using the JSON contract shown in the "For the team" panel.
+
+   STAND-IN BACKEND below is NOT your game logic. It is a throwaway copy of
+   the contract written in JavaScript so this page works with no server.
+   Replace it with your Python (Flask) routes; the page will detect them.
+   ===================================================================== */
+(function(){
+"use strict";
+
+const API_BASE = "";   // "" = same origin. Example: "http://127.0.0.1:5000"
+const LB_KEY = "syntaxterror:leaderboard";
+const $ = s => document.querySelector(s);
+
+/* ------------------------- tiny helpers ------------------------- */
+const lsGet = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
+const lsSet = (k,v) => { try { localStorage.setItem(k,v); } catch(e){} };
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
+
+/* ------------------------- meme (original artwork) ------------------------- */
+function bug(x,y,a,s){
+  return '<g transform="translate('+x+','+y+') rotate('+a+') scale('+s+')">'+
+    '<path d="M-5 -6 L-10 -14 M0 -6 L0 -14 M5 -6 L10 -14 M-5 6 L-10 14 M0 6 L0 14 M5 6 L10 14" stroke="#1d3f1d" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+    '<ellipse rx="11" ry="7" fill="#2F6B2F"/><circle cx="12" r="5" fill="#2F6B2F"/><circle cx="14" cy="-2" r="1.4" fill="#fff"/></g>';
+}
+const MEME_SVG =
+'<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+
+ '<rect width="500" height="400" fill="#BFD9EC"/>'+
+ '<rect y="289" width="500" height="111" fill="#8A5A3C"/>'+
+ '<rect y="289" width="500" height="6" fill="#6F4630"/>'+
+ /* laptop */
+ '<rect x="190" y="148" width="220" height="127" rx="7" fill="#1B232B"/>'+
+ '<rect x="200" y="158" width="200" height="107" fill="#12171C"/>'+
+ '<text x="210" y="192" font-family="monospace" font-size="19" font-weight="bold" fill="#FF5A5F">SyntaxError:</text>'+
+ '<text x="210" y="218" font-family="monospace" font-size="16" fill="#CFD8DF">invalid syntax</text>'+
+ '<text x="210" y="242" font-family="monospace" font-size="14" fill="#7E8C98">line 1</text>'+
+ '<rect x="170" y="275" width="260" height="14" rx="4" fill="#3B4650"/>'+
+ /* duck */
+ '<path d="M50 262 q-16 -8 -12 -22 q16 4 22 16 z" fill="#FFD21F"/>'+
+ '<ellipse cx="95" cy="268" rx="50" ry="34" fill="#FFD21F"/>'+
+ '<ellipse cx="88" cy="270" rx="26" ry="17" fill="#F0B400"/>'+
+ '<circle cx="128" cy="222" r="27" fill="#FFD21F"/>'+
+ '<path d="M150 224 q22 0 24 8 q-14 8 -26 2 z" fill="#FF8A1F"/>'+
+ '<circle cx="137" cy="215" r="4" fill="#111"/>'+
+ '<path d="M128 207 L147 212" stroke="#111" stroke-width="3" stroke-linecap="round"/>'+
+ /* bugs */
+ bug(290,314,0,1)+bug(340,324,20,1)+bug(392,316,-15,1)+bug(440,326,10,1.1)+bug(472,308,-25,.9)+bug(246,326,5,.9)+bug(418,300,30,.8)+
+ /* captions */
+ '<g font-family="Impact,\'Arial Black\',Haettenschweiler,sans-serif" font-size="38" fill="#fff" stroke="#000" stroke-width="6" paint-order="stroke" text-anchor="middle" stroke-linejoin="round">'+
+ '<text x="250" y="52" textLength="440" lengthAdjust="spacingAndGlyphs">ME: FIXES ONE BUG</text>'+
+ '<text x="250" y="378" textLength="440" lengthAdjust="spacingAndGlyphs">47 NEW BUGS APPEAR</text></g>'+
+'</svg>';
+
+/* =====================================================================
+   STAND-IN BACKEND (demo mode only). Replace with Python.
+   ===================================================================== */
+const CLUES = [
+  "Something yellow is hiding in here. It is not a banana.",
+  "It floats, it quacks, and it judges your code in silence.",
+  "Look for a laptop. It is having a worse day than you.",
+  "The laptop screen is red. Red is rarely good news.",
+  "The red text starts with the word Syntax. You have met before.",
+  "Something small with six legs walks onto the desk.",
+  "The top caption says someone fixed one bug. Optimistic.",
+  "Bugs multiply. The bottom caption has done the maths.",
+  "One tile left. The duck is still not impressed.",
+  "Full picture: fix one bug, meet forty-seven more. Welcome to programming."
+];
+
+const MEME2 = '<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="500" height="400" fill="#D9E4F2"/><rect x="40" y="170" width="420" height="56" rx="10" fill="#fff" stroke="#1B232B" stroke-width="5"/><rect x="48" y="178" width="400" height="40" rx="6" fill="#2F6BE0"/><text x="250" y="270" text-anchor="middle" font-family="monospace" font-size="30" font-weight="bold" fill="#1B232B">Installing... 99%</text><circle cx="250" cy="120" r="26" fill="#fff" stroke="#1B232B" stroke-width="4"/><path d="M250 120V102M250 120l12 6" stroke="#1B232B" stroke-width="4" stroke-linecap="round"/><g font-family="Impact,\'Arial Black\',sans-serif" font-size="36" fill="#fff" stroke="#000" stroke-width="6" paint-order="stroke" text-anchor="middle" stroke-linejoin="round"><text x="250" y="52" textLength="440" lengthAdjust="spacingAndGlyphs">ME: IT SAYS 99%</text><text x="250" y="378" textLength="440" lengthAdjust="spacingAndGlyphs">3 HOURS LATER: 99%</text></g></svg>';
+/* MEMES: one dictionary holds every meme (picture + its 10 clues).
+   Case Files picks one at random each game. Swap in your own memes here. */
+const MEMES = {
+  duck: {art: MEME_SVG, clues: CLUES},
+  stuck: {art: MEME2, clues: ["A blue bar is hiding in here. It is almost full.","It is a progress bar, and it has opinions about time.","Look for a clock. It has been watching for hours.","The bar says 99 percent. Suspiciously close to done.","Words hide under the bar. They say Installing.","The top caption is very optimistic.","The clock hands have not moved much. Or have they?","The bottom caption says hours passed and nothing changed.","One tile left. The bar is still at 99.","Full picture: it is always 99 percent. Welcome to computers."]}
+};
+const DEMO_CASES = [
+ {id:1,title:"Data types",blurb:"Strings, numbers, booleans and conversions.",time_limit:30,questions:[
+  {context:[],buggy:'age = int(input("Age: ")',answers:['age = int(input("Age: "))'],hint:"Count the opening and closing parentheses.",explain:"Every ( needs a matching ). input() sits inside int(), so the line ends with two closing brackets."},
+  {context:[],buggy:'total = "5" + 3',answers:['total = int("5") + 3','total = 5 + 3'],hint:"You cannot add text and a number. Convert one of them.",explain:'"5" is text. Wrap it in int() so Python adds numbers instead of raising a TypeError.'},
+  {context:[],buggy:'price = 9,99',answers:['price = 9.99'],hint:"Which character separates the whole part from the decimals?",explain:"9,99 builds a tuple (9, 99). Decimals use a dot: 9.99."},
+  {context:[],buggy:'is_ready = true',answers:['is_ready = True'],hint:"Python booleans start with a capital letter.",explain:"True and False are capitalized. Lowercase true is just an undefined name."},
+  {context:[],buggy:'name = \'Ana"',answers:['name = "Ana"',"name = 'Ana'"],hint:"Which quote opened the string, and which one closed it?",explain:"A string must open and close with the same kind of quote."},
+  {context:[],buggy:'print("Score: " + 42)',answers:['print("Score: " + str(42))','print("Score:", 42)'],hint:"Text plus a number needs a conversion, or a comma.",explain:"+ joins text to text. Convert 42 with str(), or pass it as a second argument to print()."},
+  {context:[],buggy:'x = 7 / 2  # want 3',answers:['x = 7 // 2'],hint:"One operator divides and drops the decimals.",explain:"/ always returns a float (3.5). // is floor division and gives 3."},
+  {context:['word = "python"'],buggy:'first = word(0)',answers:['first = word[0]'],hint:"Which brackets pick one item out of a string?",explain:"Round brackets call a function. Square brackets index: word[0] is 'p'."},
+  {context:[],buggy:'print(type(5) == "int")',answers:['print(type(5) == int)'],hint:"int is a type, not a piece of text.",explain:'type(5) returns the class int. Comparing it with the string "int" is always False.'},
+  {context:[],buggy:'area = 5 ^ 2  # want 5 squared',answers:['area = 5 ** 2'],hint:"^ does something else in Python. Look for the power operator.",explain:"^ is bitwise XOR (it gives 7). Powers use **."}
+ ]},
+ {id:2,title:"Loops",blurb:"for, while, range and loop conditions.",time_limit:30,questions:[
+  {context:[],buggy:'for i in range(5)',answers:['for i in range(5):'],hint:"What character ends a loop header?",explain:"Loop headers end with a colon so Python knows a block follows."},
+  {context:[],buggy:'for i of range(3):',answers:['for i in range(3):'],hint:"Which keyword links the variable to the sequence?",explain:"Python says in, not of."},
+  {context:[],buggy:'for i in range(1, 5):  # want 1 through 5',answers:['for i in range(1, 6):'],hint:"range stops one step before its end value.",explain:"range(1, 5) gives 1, 2, 3, 4. To include 5, stop at 6."},
+  {context:[],buggy:'while count = 3:  # loop while count equals 3',answers:['while count == 3:'],hint:"One equals sign stores a value. Which operator compares?",explain:"= assigns. A condition needs == to compare."},
+  {context:[],buggy:'for i in range(10, 0):  # want 10 down to 1',answers:['for i in range(10, 0, -1):'],hint:"range needs a third argument to count backwards.",explain:"The default step is +1, so range(10, 0) is empty. A step of -1 counts down and stops before 0."},
+  {context:['total = 0','for i in range(5):'],indent:1,buggy:'total =+ i',answers:['total += i','total = total + i'],hint:"The two symbols are in the wrong order.",explain:"=+ assigns +i (a positive number). += adds to the existing value."},
+  {context:[],buggy:'for i in range[3]:',answers:['for i in range(3):'],hint:"range is a function.",explain:"Functions are called with round brackets, not square ones."},
+  {context:[],buggy:'foreach name in names:',answers:['for name in names:'],hint:"Python has no foreach keyword.",explain:"Python loops over items with for ... in."},
+  {context:[],buggy:'for i in range(0, 10, 2):  # want 0 to 10 evens',answers:['for i in range(0, 11, 2):'],hint:"Is 10 included right now?",explain:"The stop value is excluded. Stop at 11 to include 10."},
+  {context:[],buggy:"for letter in 'hi:",answers:['for letter in "hi":',"for letter in 'hi':"],hint:"The string never closes.",explain:"Close the string with a matching quote before the colon."}
+ ]},
+ {id:3,title:"Nested loops and lists",blurb:"Loops inside loops, list indexes and 2D lists.",time_limit:40,questions:[
+  {context:[],buggy:'grid = [[0, 0], [0, 0]',answers:['grid = [[0, 0], [0, 0]]'],hint:"Two lists sit inside one list. Count the closing brackets.",explain:"The outer list needs its own closing ]."},
+  {context:['fruits = ["apple", "pear"]'],buggy:'print(fruits[2])  # want the last item',answers:['print(fruits[1])','print(fruits[-1])'],hint:"Lists start counting at 0.",explain:"Two items means indexes 0 and 1. fruits[-1] also always gives the last item."},
+  {context:['for i in range(3):'],indent:1,buggy:'for j in range(3)',answers:['for j in range(3):'],hint:"Inner loop headers follow the same rules as outer ones.",explain:"Every loop header, nested or not, ends with a colon."},
+  {context:['matrix = [[1, 2, 3], [4, 5, 6]]'],buggy:'print(matrix[2][1])  # want 5',answers:['print(matrix[1][1])'],hint:"Row first, column second, and both start at 0.",explain:"5 sits in row 1 (the second row), column 1 (the second item)."},
+  {context:['names = ["Ana", "Bo"]'],buggy:'names.add("Zed")',answers:['names.append("Zed")'],hint:"Sets use add. What do lists use?",explain:"Lists grow with append(). add() belongs to sets."},
+  {context:['for row in grid:'],indent:1,buggy:'for cell in grid:  # want each cell in the row',answers:['for cell in row:'],hint:"Which variable holds the current row?",explain:"The inner loop must walk through row, not the whole grid again."},
+  {context:['for i in range(2):','    for j in range(2):'],indent:2,buggy:'print(i, j',answers:['print(i, j)'],hint:"Check the end of the line.",explain:"print( needs a closing )."},
+  {context:['nums = [1, 2, 3, 4]'],buggy:'evens = [n for n in nums if n % 2 = 0]',answers:['evens = [n for n in nums if n % 2 == 0]'],hint:"Is that a comparison or an assignment?",explain:"Conditions compare with ==."},
+  {context:['grid = [[1, 2], [3, 4]]'],buggy:'for j in range(len(grid[0]):',answers:['for j in range(len(grid[0])):'],hint:"len and range each need their own closing bracket.",explain:"range(len(grid[0])) needs two closing parentheses before the colon."},
+  {context:['nums = [3, 1, 2]'],buggy:'ordered = nums.sort()',answers:['ordered = sorted(nums)'],hint:"sort() changes the list and returns nothing.",explain:"list.sort() returns None. sorted(nums) returns a new sorted list."}
+ ]}
+];
+
+DEMO_CASES.forEach(c => { c.type = "debug"; });
+const TOPIC = [["Data types","Strings, numbers, booleans and conversions."],["Loops","for, while, range and loop conditions."],["Nested loops and lists","Loops inside loops, list indexes and 2D lists."]];
+/* demo sets have 4 questions each; the real ones will have 10 to 15 */
+const MCQ = [
+ [["What does type(3.0) return?",["int","float","str","bool"],1,"3.0 has a decimal point, so it is a float.","Look at the decimal point."],
+  ["Which line stores a string?",["x = 5","x = \"5\"","x = 5.0","x = True"],1,"Quotes turn the 5 into text.","Look for quotation marks."],
+  ["What is 7 // 2?",["3.5","4","3","1"],2,"// drops the remainder, so 7 // 2 is 3.","// is floor division."],
+  ["What does int(\"12\") + 1 give?",["13","121","An error","12.1"],0,"int() makes 12 a number, then 1 is added: 13.","Convert first, then add."]],
+ [["How many times does a loop over range(3) run?",["2","3","4","Forever"],1,"range(3) gives 0, 1 and 2: three times.","Count the values 0, 1, 2."],
+  ["What is the last number in range(1, 5)?",["1","4","5","6"],1,"The stop value 5 is excluded.","range stops before its end."],
+  ["What ends a while loop?",["Its condition becomes False","A colon","An indent","range()"],0,"A while loop repeats until its condition is False.","Think about what it checks each time."],
+  ["Which keyword leaves a loop immediately?",["stop","exit","break","end"],2,"break jumps out of the loop.","It is a short everyday word."]],
+ [["What is names[0] if names = [\"Ana\", \"Bo\"]?",["Ana","Bo","0","An error"],0,"Lists start counting at 0.","Which index is first?"],
+  ["How many times does print run?",["2","3","5","6"],3,"The outer loop runs 2 times, the inner 3 times each: 2 x 3 = 6.","Multiply the two loop sizes.",["for i in range(2):","    for j in range(3):","        print(i, j)"]],
+  ["Which method adds an item to the end of a list?",["add()","append()","push()","insert_end()"],1,"append() adds to the end of a list.","Sets use add. Lists use something else."],
+  ["What is matrix[1][0]?",["1","2","3","4"],2,"Row 1 is [3, 4], and its item 0 is 3.","Row first, then column.",["matrix = [[1, 2], [3, 4]]"]]]
+];
+const OUT = [
+ [[["print(7 // 2)"],["3"],"// is floor division: 3.","It drops the remainder."],
+  [["print(\"5\" + \"3\")"],["53"],"Both are text, so + joins them: 53.","Are they numbers or text?"],
+  [["print(int(\"4\") + 1)"],["5"],"int() makes it a number, then 1 is added.","Convert, then add."],
+  [["print(len(\"code\"))"],["4"],"len() counts the characters.","Count the letters."]],
+ [[["for i in range(3):","    print(i)"],["0 1 2"],"range(3) gives 0, 1 and 2.","It starts at 0."],
+  [["total = 0","for i in range(1, 4):","    total += i","print(total)"],["6"],"1 + 2 + 3 = 6.","range(1, 4) stops before 4."],
+  [["n = 3","while n > 0:","    n -= 1","print(n)"],["0"],"The loop stops when n reaches 0.","What is n when the loop ends?"],
+  [["for i in range(2, 8, 2):","    print(i)"],["2 4 6"],"It steps by 2 and stops before 8.","The third number is the step."]],
+ [[["for i in range(2):","    for j in range(2):","        print(i, j)"],["0 0 0 1 1 0 1 1"],"For each i, j runs 0 then 1.","The inner loop restarts every time."],
+  [["nums = [4, 5, 6]","print(nums[1])"],["5"],"Index 1 is the second item.","Lists start at 0."],
+  [["nums = [1, 2]","nums.append(3)","print(len(nums))"],["3"],"append makes the list [1, 2, 3].","Count after the append."],
+  [["grid = [[1, 2], [3, 4]]","print(grid[1][1])"],["4"],"Row 1 is [3, 4], item 1 is 4.","Row first, then column."]]
+];
+MCQ.forEach((qs, i) => DEMO_CASES.push({id:4+i, type:"mcq", title:TOPIC[i][0], blurb:TOPIC[i][1], time_limit:20,
+  questions: qs.map(q => ({prompt:q[0], options:q[1], correct:q[2], explain:q[3], hint:q[4], context:q[5]||[], buggy:"", answers:[]}))}));
+OUT.forEach((qs, i) => DEMO_CASES.push({id:7+i, type:"output", title:TOPIC[i][0], blurb:TOPIC[i][1], time_limit:40,
+  questions: qs.map(q => ({prompt:"What does this code print?", context:q[0], answers:q[1], explain:q[2], hint:q[3], buggy:""}))}));
+
+const Demo = (function(){
+  const sessions = {}; let nextId = 1;
+  const seeds = [
+    {player:"Mina",score:1480,case_id:1,sample:true},{player:"Omar",score:1320,case_id:2,sample:true},
+    {player:"Lena",score:1195,case_id:3,sample:true},{player:"Tariq",score:1110,case_id:1,sample:true},
+    {player:"Ines",score:960,case_id:2,sample:true},{player:"Jonas",score:720,case_id:3,sample:true},{player:"Ravi",score:540,case_id:4,sample:true},{player:"Sara",score:610,case_id:7,sample:true}
+  ];
+  let entries = [];
+  try { entries = JSON.parse(lsGet(LB_KEY) || "[]"); } catch(e){ entries = []; }
+  const save = () => lsSet(LB_KEY, JSON.stringify(entries));
+  const norm = s => String(s).replace(/\s+#.*$/,"").replace(/\s+/g,"");
+  const pub = (c,i) => { const q=c.questions[i]; return {index:i,kind:c.type,prompt:q.prompt,options:q.options,context:q.context,buggy:q.buggy,indent:q.indent||0,time_limit:c.time_limit}; };
+  function board(tp){
+    const all = seeds.concat(entries).filter(e => !tp || (DEMO_CASES.find(c => c.id === e.case_id)||{}).type === tp);
+    all.sort((a,b) => b.score - a.score);
+    return all.slice(0,10).map((e,i) => Object.assign({rank:i+1}, e));
+  }
+  function rankOf(caseId, entry){
+    const all = seeds.concat(entries).filter(e => e.case_id === caseId).sort((a,b) => b.score - a.score);
+    return all.indexOf(entry) + 1;
+  }
+  return {
+    cases: () => DEMO_CASES.map(c => ({type:c.type,id:c.id,title:c.title,blurb:c.blurb,count:c.questions.length,time_limit:c.time_limit})),
+    handle: async function(path, method, b){
+      if(path.indexOf("/api/leaderboard") === 0){
+        const m = /type=(\w+)/.exec(path); return board(m ? m[1] : "");
+      }
+      if(path === "/api/start"){
+        const c = DEMO_CASES.find(x => x.id === b.case_id); const id = String(nextId++);
+        sessions[id] = {c, meme:Object.keys(MEMES)[Math.floor(Math.random()*Object.keys(MEMES).length)], player:b.player, idx:0, score:0, streak:0, best:0, correct:0, tiles:0, hintUsed:false};
+        return {session_id:id, meme:sessions[id].meme, total:c.questions.length, question:pub(c,0)};
+      }
+      if(path === "/api/hint"){
+        const s = sessions[b.session_id]; const q = s.c.questions[s.idx];
+        const first = !s.hintUsed; s.hintUsed = true;
+        return {hint:q.hint, cost_seconds: first ? 5 : 0};
+      }
+      if(path === "/api/answer"){
+        const s = sessions[b.session_id], c = s.c, q = c.questions[s.idx];
+        const used = b.elapsed_ms + (b.hint_cost_ms || 0);
+        const ok = !b.timed_out && (c.type === "mcq" ? String(b.answer) === String(q.correct) : q.answers.some(a => norm(a) === norm(b.answer)));
+        const pts = {base:0,speed:0,streak:0,total:0};
+        if(ok){
+          s.streak++; s.best = Math.max(s.best, s.streak); s.correct++; s.tiles++;
+          pts.base = 100;
+          pts.speed = Math.round(50 * Math.max(0, 1 - used/(c.time_limit*1000)));
+          pts.streak = 10 * Math.min(s.streak - 1, 5);
+          pts.total = pts.base + pts.speed + pts.streak; s.score += pts.total;
+        } else { s.streak = 0; }
+        const res = {correct:ok, timed_out:!!b.timed_out, expected: ok ? null : (c.type === "mcq" ? q.options[q.correct] : q.answers[0]), explain:q.explain,
+          points:pts, score:s.score, streak:s.streak, best_streak:s.best, tiles_revealed:s.tiles,
+          clue: (ok && c.type === "debug") ? MEMES[s.meme].clues[s.tiles-1] : null};
+        s.idx++; s.hintUsed = false;
+        res.finished = s.idx >= c.questions.length;
+        res.next_question = res.finished ? null : pub(c, s.idx);
+        if(res.finished){
+          const entry = {player:s.player, score:s.score, case_id:c.id};
+          entries.push(entry); save();
+          res.summary = {score:s.score, correct:s.correct, total:c.questions.length, best_streak:s.best, rank:rankOf(c.id, entry)};
+        }
+        return res;
+      }
+      throw new Error("Unknown route " + path);
+    }
+  };
+})();
+/* =====================================================================
+   END OF STAND-IN BACKEND
+   ===================================================================== */
+
+/* ------------------------- Backend adapter ------------------------- */
+const Backend = {
+  mode: "demo",
+  async detect(){
+    try{
+      const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 900);
+      const r = await fetch(API_BASE + "/api/cases", {signal: ctrl.signal}); clearTimeout(t);
+      if(r.ok){
+        const data = await r.json();
+        if(Array.isArray(data) && data.length){ this.mode = "python"; return data; }
+      }
+    }catch(e){}
+    this.mode = "demo"; return Demo.cases();
+  },
+  async call(path, method, body){
+    if(this.mode === "demo") return Demo.handle(path, method, body);
+    const r = await fetch(API_BASE + path, {method, headers:{"Content-Type":"application/json"}, body: body ? JSON.stringify(body) : undefined});
+    if(!r.ok) throw new Error("Server answered " + r.status);
+    return r.json();
+  },
+  start: (case_id, player) => Backend.call("/api/start","POST",{case_id, player}),
+  answer: b => Backend.call("/api/answer","POST",b),
+  hint: session_id => Backend.call("/api/hint","POST",{session_id}),
+  leaderboard: type => Backend.call("/api/leaderboard" + (type ? "?type=" + type : ""),"GET")
+};
+
+/* ------------------------- state ------------------------- */
+const TOTAL_TILES = 10;
+const TYPES = [
+  {id:"mcq", name:"Line-Up", blurb:"Multiple choice. Pick the culprit from four suspects."},
+  {id:"debug", name:"Case Files", blurb:"Fix the buggy line and uncover a hidden meme."},
+  {id:"output", name:"Interrogation", blurb:"Make the code talk. Type exactly what it prints."}
+];
+const typeName = id => TYPES.find(t => t.id === id).name;
+const S = {type:"debug", meme:"duck", pick:"", cases:[], name:"", caseId:0, session:null, total:10, q:null, order:[], tiles:0,
+  results:[], clues:[], phase:"idle", hintCost:0, hintUsed:false, startT:0, limitMs:30000, tid:0,
+  nextQ:null, finished:false, summary:null, lbFilter:""};
+
+/* ------------------------- screens ------------------------- */
+function show(id){
+  ["home","game","results"].forEach(x => { $("#"+x).hidden = (x !== id); });
+  window.scrollTo(0,0);
+}
+
+/* ------------------------- evidence board ------------------------- */
+function makeBoard(){
+  const wrap = el("div","board"); wrap.setAttribute("role","img");
+  wrap.innerHTML = '<div class="photo">' + MEMES[S.meme].art + '</div><div class="tiles"></div>';
+  const grid = wrap.querySelector(".tiles"); const tiles = [];
+  for(let i=0;i<TOTAL_TILES;i++){ const t = el("div","tile","redacted"); grid.appendChild(t); tiles.push(t); }
+  wrap.setCount = function(n){
+    const gone = new Set(S.order.slice(0,n));
+    tiles.forEach((t,i) => t.classList.toggle("gone", gone.has(i)));
+    wrap.setAttribute("aria-label","Hidden meme. " + n + " of " + TOTAL_TILES + " tiles removed.");
+  };
+  return wrap;
+}
+function shuffle(n){
+  const a = Array.from({length:n},(_,i) => i);
+  for(let i=n-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; }
+  return a;
+}
+
+/* ------------------------- leaderboard rendering ------------------------- */
+function renderLB(target, rows, opts){
+  opts = opts || {};
+  target.textContent = "";
+  if(!rows.length){ target.appendChild(el("p","note","No scores yet. Finish a case to take the first row.")); return; }
+  const t = el("table"); const cap = el("caption"); cap.className = "sr-only"; 
+  cap.style.cssText = "position:absolute;left:-9999px"; cap.textContent = "Leaderboard"; t.appendChild(cap);
+  const head = el("tr"); ["#","Player","Score"].forEach((h,i) => { const th = el("th", i===2?"num":"", h); th.scope="col"; head.appendChild(th); });
+  if(opts.showCase){ const th = el("th","","Case"); th.scope="col"; head.appendChild(th); }
+  const thead = el("thead"); thead.appendChild(head); t.appendChild(thead);
+  const tb = el("tbody"); let meMarked = false;
+  rows.forEach(r => {
+    const tr = el("tr");
+    if(opts.me && !meMarked && r.player === opts.me.player && r.score === opts.me.score){ tr.className = "me"; meMarked = true; }
+    tr.appendChild(el("td","",String(r.rank)));
+    const tdn = el("td","",r.player); if(r.sample) tdn.appendChild(el("span","sample","sample"));
+    tr.appendChild(tdn); tr.appendChild(el("td","num",String(r.score)));
+    if(opts.showCase){ const c = S.cases.find(x => x.id === r.case_id); tr.appendChild(el("td","",c ? typeName(c.type) + ": " + c.title : "")); }
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb); target.appendChild(t);
+}
+async function refreshHomeLB(){
+  const tabs = $("#lbTabs"); tabs.textContent = "";
+  const defs = [{id:"",label:"All tests"}].concat(TYPES.map(t => ({id:t.id,label:t.name})));
+  defs.forEach(d => {
+    const b = el("button","",d.label); b.type = "button"; b.setAttribute("aria-pressed", String(S.lbFilter === d.id));
+    b.addEventListener("click", () => { S.lbFilter = d.id; refreshHomeLB(); });
+    tabs.appendChild(b);
+  });
+  try{
+    const rows = await Backend.leaderboard(S.lbFilter);
+    renderLB($("#lbBody"), rows, {showCase: S.lbFilter === ""});
+  }catch(e){ $("#lbBody").textContent = "Could not load the leaderboard."; }
+  $("#lbNote").textContent = Backend.mode === "demo"
+    ? "Demo mode: scores are saved in this browser only. Rows marked sample are placeholders."
+    : "";
+}
+
+/* ------------------------- home ------------------------- */
+function renderTypes(){
+  const tb = $("#types"); tb.textContent = "";
+  TYPES.forEach(t => {
+    const b = el("button","type"); b.type = "button"; b.setAttribute("aria-pressed", String(S.type === t.id));
+    b.appendChild(el("b","",t.name)); b.appendChild(el("span","",t.blurb));
+    b.addEventListener("click", () => { S.type = t.id; renderTypes(); renderCases(); });
+    tb.appendChild(b);
+  });
+}
+function renderCases(){
+  const box = $("#cases"); box.textContent = "";
+  S.cases.filter(c => c.type === S.type).forEach((c, n) => {
+    const b = el("button","case"); b.type = "button"; b.dataset.tab = typeName(c.type) + " " + (n + 1);
+    b.appendChild(el("h3","",c.title)); b.appendChild(el("p","",c.blurb || ""));
+    b.appendChild(el("div","meta", c.count + " questions, " + c.time_limit + " seconds each. Start"));
+    b.addEventListener("click", () => {
+      const n = $("#name").value.trim();
+      if(!n){ $("#nameErr").textContent = "Enter your name first so the leaderboard knows who you are."; $("#name").focus(); return; }
+      $("#nameErr").textContent = ""; S.name = n; lsSet("syntaxterror:name", n);
+      startCase(c.id);
+    });
+    box.appendChild(b);
+  });
+}
+
+/* ------------------------- game flow ------------------------- */
+async function startCase(id){
+  const c = S.cases.find(x => x.id === id); S.caseId = id; let r;
+  try{ r = await Backend.start(id, S.name); }
+  catch(e){ $("#nameErr").textContent = "Could not start the case. Is the Python server running?"; return; }
+  S.session = r.session_id; S.total = r.total || c.count; S.type = c.type; S.meme = r.meme || "duck";
+  S.order = shuffle(TOTAL_TILES); S.tiles = 0; S.results = []; S.clues = []; S.finished = false; S.summary = null;
+  $("#gameTitle").textContent = typeName(c.type) + ": " + c.title;
+  $("#sScore").textContent = "0"; $("#sStreak").textContent = "0"; $("#sTiles").textContent = "0 / " + TOTAL_TILES;
+  const gb = $("#gameBoard"); gb.textContent = ""; S.board = makeBoard(); gb.appendChild(S.board); S.board.setCount(0);
+  const cb = $("#clueBox"); cb.className = "clue empty"; cb.innerHTML = "<p>Fix a bug to pull off the first redaction.</p>";
+  const dbg = c.type === "debug";
+  $("#boardCol").hidden = !dbg; $("#tileStat").hidden = !dbg; $("#resBoardCol").hidden = !dbg;
+  $(".game-grid").style.gridTemplateColumns = dbg ? "" : "minmax(0,720px)";
+  show("game");
+  showQuestion(r.question);
+}
+
+function renderSteps(current){
+  const ol = $("#steps"); ol.textContent = "";
+  for(let i=0;i<S.total;i++){
+    const li = el("li"); const res = S.results[i];
+    if(res === true){ li.className = "ok"; li.textContent = "\u2713"; li.setAttribute("aria-label","Question " + (i+1) + " correct"); }
+    else if(res === false){ li.className = "bad"; li.textContent = "\u2715"; li.setAttribute("aria-label","Question " + (i+1) + " missed"); }
+    else { li.textContent = String(i+1); if(i === current){ li.className = "now"; li.setAttribute("aria-current","step"); } }
+    ol.appendChild(li);
+  }
+}
+
+function codeLine(n, text, isBug){
+  const d = el("div","ln" + (isBug ? " bug" : "")); d.appendChild(el("i","",String(n)));
+  d.appendChild(document.createTextNode(text)); return d;
+}
+
+function showQuestion(q){
+  S.q = q; S.phase = "answer"; S.hintCost = 0; S.hintUsed = false;
+  $("#qCount").textContent = "Question " + (q.index + 1) + " of " + S.total;
+  renderSteps(q.index);
+  const k = q.kind || "debug"; const code = $("#code"); code.textContent = ""; let n = 1;
+  (q.context || []).forEach(line => code.appendChild(codeLine(n++, line, false)));
+  if(k === "debug") code.appendChild(codeLine(n, "    ".repeat(q.indent || 0) + q.buggy, true));
+  code.hidden = (k !== "debug" && !(q.context || []).length);
+  $("#prompt").hidden = (k === "debug"); $("#prompt").textContent = q.prompt || "";
+  const opts = $("#opts"); opts.textContent = ""; opts.hidden = (k !== "mcq"); S.pick = "";
+  if(k === "mcq") q.options.forEach((o, i) => {
+    const l = el("label","opt"); const r = document.createElement("input"); r.type = "radio"; r.name = "opt"; r.value = String(i);
+    r.addEventListener("change", () => { S.pick = String(i); }); l.appendChild(r); l.appendChild(document.createTextNode(" " + o)); opts.appendChild(l);
+  });
+  $("#inputRow").hidden = (k === "mcq"); $("#answer").hidden = (k === "mcq");
+  $("#answerLbl").textContent = k === "output" ? "Type exactly what this prints (separate lines with a space)" : "Type the corrected line";
+  const inp = $("#answer"); inp.value = k === "debug" ? q.buggy : ""; $("#answerErr").textContent = "";
+  $("#hintBox").hidden = true; $("#hintBtn").disabled = false; $("#checkBtn").disabled = false;
+  $("#answerArea").hidden = false; $("#feedback").hidden = true;
+  S.limitMs = q.time_limit * 1000; S.startT = performance.now(); armIdle();
+  clearInterval(S.tid); S.tid = setInterval(tick, 100); tick();
+  inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
+}
+
+function tick(){
+  const used = performance.now() - S.startT + S.hintCost;
+  const left = Math.max(0, S.limitMs - used);
+  $("#timerBar").style.width = (left / S.limitMs * 100) + "%";
+  $("#timerSecs").textContent = String(Math.ceil(left / 1000));
+  $("#timer").classList.toggle("low", left < 8000);
+  if(left <= 0 && S.phase === "answer") submit(true);
+}
+
+async function useHint(){
+  if(S.phase !== "answer" || S.hintUsed) return;
+  S.hintUsed = true; $("#hintBtn").disabled = true;
+  try{
+    const r = await Backend.hint(S.session);
+    const cost = r.cost_seconds || 0; S.hintCost += cost * 1000;
+    const box = $("#hintBox"); box.textContent = ""; box.appendChild(el("div","",r.hint));
+    box.appendChild(el("small","", cost ? "This hint cost " + cost + " seconds." : "No extra time charged.")); box.hidden = false;
+  }catch(e){ S.hintUsed = false; $("#hintBtn").disabled = false; $("#answerErr").textContent = "Could not load the hint. Try again."; }
+  $("#answer").focus();
+}
+
+async function submit(timedOut){
+  if(S.phase !== "answer") return;
+  const val = S.q.kind === "mcq" ? S.pick : $("#answer").value;
+  if(!timedOut && !val.trim()){ $("#answerErr").textContent = S.q.kind === "mcq" ? "Pick an option first." : "Type your answer first."; return; }
+  S.phase = "busy"; clearInterval(S.tid);
+  const elapsed = Math.min(performance.now() - S.startT, S.limitMs);
+  let r;
+  try{
+    r = await Backend.answer({session_id:S.session, answer:val, elapsed_ms:Math.round(elapsed), hint_cost_ms:S.hintCost, timed_out:!!timedOut});
+  }catch(e){
+    S.phase = "answer"; S.tid = setInterval(tick, 100);
+    $("#answerErr").textContent = "Could not send your answer. Check the server and try again."; return;
+  }
+  showFeedback(r);
+}
+
+function showFeedback(r){
+  S.phase = "feedback"; S.results.push(!!r.correct);
+  $("#sScore").textContent = String(r.score); $("#sStreak").textContent = String(r.streak);
+  S.tiles = r.tiles_revealed; $("#sTiles").textContent = S.tiles + " / " + TOTAL_TILES; S.board.setCount(S.tiles);
+  renderSteps(-1);
+  if(r.clue){
+    S.clues.push(r.clue);
+    const cb = $("#clueBox"); cb.className = "clue"; cb.textContent = "";
+    cb.appendChild(el("span","tag","Clue " + S.clues.length)); cb.appendChild(el("p","",r.clue));
+  }
+  S.nextQ = r.next_question; S.finished = !!r.finished; S.summary = r.summary || null;
+  const fb = $("#feedback"); fb.textContent = "";
+  fb.appendChild(el("p","verdict " + (r.correct ? "ok" : "bad"), r.correct ? "Fixed." : (r.timed_out ? "Time is up." : "Not quite.")));
+  if(r.correct){
+    const p = r.points;
+    fb.appendChild(el("p","","+" + p.total + " points. Base " + p.base + ", speed +" + p.speed + ", streak +" + p.streak + "."));
+  }else{
+    fb.appendChild(el("p","","No points, and your streak is back to zero. The correct answer is:"));
+    fb.appendChild(el("pre","expected",r.expected || ""));
+  }
+  if(r.explain) fb.appendChild(el("p","",r.explain));
+  const nb = el("button","btn primary", S.finished ? "See results" : "Next question"); nb.type = "button";
+  nb.style.marginTop = "10px";
+  nb.addEventListener("click", () => { if(S.finished) showResults(); else showQuestion(S.nextQ); });
+  fb.appendChild(nb);
+  $("#answerArea").hidden = true; fb.hidden = false; nb.focus();
+}
+
+/* ------------------------- unanswered-question nudge ------------------------- */
+const IDLE_MS = 15000; let idleT = 0;
+function armIdle(){
+  clearTimeout(idleT); $("#nudge").hidden = true;
+  if(S.phase === "answer") idleT = setTimeout(() => { if(S.phase === "answer") $("#nudge").hidden = false; }, IDLE_MS);
+}
+function leaveQuiz(){
+  clearTimeout(idleT); clearInterval(S.tid); S.phase = "idle"; $("#nudge").hidden = true;
+  refreshHomeLB(); show("home");
+}
+["input","keydown","click","change"].forEach(ev => $("#game").addEventListener(ev, armIdle));
+$("#exitBtn").addEventListener("click", leaveQuiz); $("#leaveBtn").addEventListener("click", leaveQuiz);
+$("#stayBtn").addEventListener("click", () => { armIdle(); $("#answer").focus(); });
+
+/* ------------------------- results ------------------------- */
+async function showResults(){
+  const c = S.cases.find(x => x.id === S.caseId);
+  const done = S.results.filter(Boolean).length;
+  const sm = S.summary || {score:Number($("#sScore").textContent)||0, correct:done, total:S.total, best_streak:0, rank:"-"};
+  const closed = S.tiles >= TOTAL_TILES;
+  $("#resTitle").textContent = S.type !== "debug" ? "Round complete" : (closed ? "Case closed" : "Case still open");
+  $("#resSub").textContent = closed
+    ? "You pulled every redaction off the meme."
+    : (TOTAL_TILES - S.tiles) + " tile" + (TOTAL_TILES - S.tiles === 1 ? " is" : "s are") + " still covered. Replay the case to uncover the rest.";
+  if(S.type !== "debug") $("#resSub").textContent = "Your score is on the leaderboard below.";
+  const dl = $("#resStats"); dl.textContent = "";
+  [["Test", c ? typeName(c.type) + ": " + c.title : ""],["Score", sm.score],["Answered correctly", sm.correct + " of " + sm.total],["Best streak", sm.best_streak],["Rank on this case", "#" + sm.rank]]
+    .forEach(([k,v]) => { dl.appendChild(el("dt","",k)); dl.appendChild(el("dd","",String(v))); });
+  const rb = $("#resBoard"); rb.textContent = ""; const b = makeBoard(); rb.appendChild(b); b.setCount(S.tiles);
+  const cl = $("#resClues"); cl.textContent = "";
+  if(!S.clues.length) cl.appendChild(el("li","","None yet. Every correct fix unlocks one."));
+  S.clues.forEach(t => cl.appendChild(el("li","",t)));
+  show("results"); $("#resTitle").focus();
+  try{ renderLB($("#resLb"), await Backend.leaderboard(S.type), {me:{player:S.name, score:sm.score}}); }
+  catch(e){ $("#resLb").textContent = "Could not load the leaderboard."; }
+}
+
+/* ------------------------- wiring ------------------------- */
+$("#checkBtn").addEventListener("click", () => submit(false));
+$("#hintBtn").addEventListener("click", useHint);
+$("#answer").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); submit(false); } });
+$("#replayBtn").addEventListener("click", () => startCase(S.caseId));
+$("#homeBtn").addEventListener("click", () => { refreshHomeLB(); show("home"); });
+
+(async function init(){
+  const saved = lsGet("syntaxterror:name"); if(saved) $("#name").value = saved;
+  S.cases = await Backend.detect();
+  $("#modeChip").textContent = Backend.mode === "python"
+    ? "Connected to the Python backend."
+    : "Demo mode: using the built-in stand-in for the Python backend.";
+  renderTypes(); renderCases(); refreshHomeLB();
+})();
+
+})();
+</script>
+</body>
+</html>
