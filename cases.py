@@ -69,7 +69,58 @@ LEVELS = {
                     "hint": "God help those who study hard, and think even harder."
                 }
             ],
-            "loops": [],
+            "loops": [
+                {
+                    "question": "How many times does a loop over range(4)?",
+                    "options": [3, 4,5,"Forever"],
+                    "answer": 1
+                },
+                {
+                    "question": "What does range(1,4) produce?",
+                    "options": [[1,2,3,4], [0,1,2,3], [1,2,3], [2,3,4]],
+                    "answer": 2
+                },
+                {
+                    "question": "Which keyword leaves a loop immediately?",
+                    "options": ["continue", "break", "pass", "skip"],
+                    "answer": 1
+                },
+                {
+                    "question": "What does continue do inside a loop?",
+                    "options": ["Ends the loop",
+                                "Skips the rest of this round and goes to the next",
+                                "Restarts the program",
+                                "Nothing"]
+                    "answer": 1
+                    "hint": "Think literally!"
+                },
+                { 
+                    "question": "How many times does print run?",
+                    "code": [
+                        "x = 5",
+                        "while x > 0:",
+                        "    print(x)",
+                        "    x -= 2",
+                    ],
+                    "options": [2, 3, 4, 5],
+                    "answer": 1
+                },
+                {
+                    "question": "What does range(10,0,-3) gives?",
+                    "options" : [[10,7,4,1],[10,7,4],[9,6,3],[10,7,4,1,-2]],
+                    "answer": 0,
+                    "hint": "range(start:stop:step) is the syntax."
+                },
+                {
+                    "question": "What is total at the end?",
+                    "code": ["total = 0",
+                             "for i in range(1,6):",
+                             "if i % 2 == 0",
+                             "continue",
+                             "total += i"
+                            ]
+                }
+            ],
             "nested loops and lists": [],
         },
     },
