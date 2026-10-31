@@ -6,6 +6,9 @@ import leaderboard
 
 def clean(text):
     """Lowercase the text and remove all spaces."""
+    text=text.lower()
+    text=text.replace(" ","")
+    return text
     pass
 
 
