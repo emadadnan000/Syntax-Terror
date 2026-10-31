@@ -186,7 +186,10 @@ LEVELS = {
                 },
                 {
                     "question": "What does it print?",
-                    "code": []
+                    "code": ["x=[[0]*2]*2", "x[0][0]=1", "print(x)"],
+                    "options": ["[[1, 0], [0, 0]]", "[[1, 1], [1, 1]]", 
+                                "[[1, 0], [1, 0]]","An error"],
+                    "answer": 2
                 }
             ],
         },
