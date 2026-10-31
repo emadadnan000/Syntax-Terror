@@ -1,4 +1,9 @@
-# All game content lives here as dictionaries and lists.
+#<----------CODE DESCRIPTION----------->
+
+#All game content lives here as dictionaries and lists.
+#code key is used for the window code to be displayed in the game.
+#options key's value is a list of which each element will be displayed as an option of MCQ.
+#answer serves as key holding the value number on which the correct answer lies on options index.
 
 LEVELS = {
     "multiple-choice-questions": {
@@ -52,7 +57,7 @@ LEVELS = {
                 },
                 {
                     "question": "Which of these is False?",
-                    "options": [bool("False"), bool(""), bool(False), bool(0.0)],
+                    "options": ['bool("False")', 'bool("")', 'bool(False)', 'bool(0.0)'],
                     "answer": 3,
                     "hint": "Non-Empty strings, False in quotations and single spaces are True."
                 },
@@ -64,7 +69,7 @@ LEVELS = {
                 },
                 {
                     "question": "What does print(type(True+True)) shows?",
-                    "options": ["<class bool>", "<class 'int'>", "<class str>", "Error" ],
+                    "options": ["<class 'bool'>", "<class 'int'>", "<class 'str'>", "Error" ],
                     "answer": 1,
                     "hint": "God help those who study hard, and think even harder."
                 }
@@ -90,9 +95,8 @@ LEVELS = {
                     "options": ["Ends the loop",
                                 "Skips the rest of this round and goes to the next",
                                 "Restarts the program",
-                                "Nothing"]
+                                "Nothing"],
                     "answer": 1
-                    "hint": "Think literally!"
                 },
                 { 
                     "question": "How many times does print run?",
@@ -108,20 +112,83 @@ LEVELS = {
                 {
                     "question": "What does range(10,0,-3) gives?",
                     "options" : [[10,7,4,1],[10,7,4],[9,6,3],[10,7,4,1,-2]],
-                    "answer": 0,
-                    "hint": "range(start:stop:step) is the syntax."
+                    "answer": 0
                 },
                 {
                     "question": "What is total at the end?",
-                    "code": ["total = 0",
-                             "for i in range(1,6):",
-                             "if i % 2 == 0",
-                             "continue",
-                             "total += i"
-                            ]
+                    "code": [
+                        "total = 0",
+                        "for i in range(1,6):",
+                        "if i % 2 == 0",
+                        "continue",
+                        "total += i"],
+                    "options": [9,15,6,8],
+                    "answer": 0
+                },
+                {
+                    "question": "Which loop never runs?",
+                    "options": ["for i in range(0):",
+                                "for i in range(1):",
+                                "for i in range(-1,0):",
+                                "while True:"],
+                    "answer": 0
+                },
+                {
+                    "question": "How many times is 'HI' printed?",
+                    "code": ["n=0","while n>1:","n//2","print('HI')"],
+                    "options": [4,5,3,2],
+                    "answer": 2
+                },
+                {
+                    "question": "What is printed?",
+                    "code": ["for i in range(3):", "i=i+10", "print(i)"],
+                    "options": [2,12,10,3],
+                    "answer": 1
+                }
+
+            ],
+            "nested loops and lists": [
+                {
+                    "question": "For name=['Ana', 'Bo', 'Cy'], what is name[1]?",
+                    "options": ['Ana', 'Bo', 'IndexError', 'Cy'],
+                    "answer": 1
+                },
+                {
+                    "question": "What is len([1,2,3,4])?",
+                    "options": [3,4,5,1],
+                    "answer": 1
+                },
+                {
+                    "question": "Which method adds an item to the end of a list?",
+                    "options": ['add()', 'append()', 'insert_end()', 'push()'],
+                    "answer": 1
+                },
+                {
+                    "question": "For nums = [1,2,3], what is nums[-1]?",
+                    "options": [1,3,'An error', -1],
+                    "answer" : 1
+                },
+                {
+                    "question": "How many times does print run?",
+                    "code": ["for i in range(3)", "for j in range(2)", "print(i,j)"],
+                    "options": [5,6,8,9],
+                    "answer": 1
+                },
+                {
+                    "question": "What is [1,2,3,4,5][1:4]?",
+                    "options": [[2,3,4], [1,2,3,4], [1,2,3],[2,4]],
+                    "answer": 0
+                },
+                {
+                    "question": "For grid = [[1,2,3], [4,5,6]], what is len(grid[0]) + len(grid)?",
+                    "options": [5,6,3,2],
+                    "answer": 1
+                },
+                {
+                    "question": "What does it print?",
+                    "code": []
                 }
             ],
-            "nested loops and lists": [],
         },
     },
     "debug": {
