@@ -11,26 +11,20 @@
 # Open http://127.0.0.1:5000 in your browser.
 # Stop it by pressing Ctrl+C in the terminal.
 
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_file
 import game
 import leaderboard
 from cases import LEVELS, MEMES
 
-# Serves index.html and images from this same folder.
-app = Flask(__name__, static_folder=".", static_url_path="")
+# Only the memes folder is public. Our .py files stay private.
+app = Flask(__name__, static_folder="memes", static_url_path="/memes")
 
-SESSIONS = {}   # session id -> that player's progress
+SESSIONS = {}
 
 
 @app.route("/")
 def home():
-    return app.send_static_file("index.html")
-
-
-@app.route("/api/tests")
-def tests():
-    """Return test types and their topics for the menus."""
-    pass
+    return send_file("index.html")
 
 
 @app.route("/api/start", methods=["POST"])

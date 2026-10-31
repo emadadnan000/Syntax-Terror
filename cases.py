@@ -1,11 +1,18 @@
 #<----------CODE DESCRIPTION----------->
-
 #All game content lives here as dictionaries and lists.
+
+#<--FOR multiple-choice-questions-->
 #code key is used for the window code to be displayed in the game.
 #options key's value is a list of which each element will be displayed as an option of MCQ.
 #answer serves as key holding the value number on which the correct answer lies on options index.
 
+#<--FOR debug-->
+#<--FOR interrogation-->
+
 LEVELS = {
+
+    #LEVEL TYPE 1
+
     "multiple-choice-questions": {
         "title": "Line-Up",
         "topics": {
@@ -59,36 +66,36 @@ LEVELS = {
                     "question": "Which of these is False?",
                     "options": ['bool("False")', 'bool("")', 'bool(False)', 'bool(0.0)'],
                     "answer": 3,
-                    "hint": "Non-Empty strings, False in quotations and single spaces are True."
+                    "hint": "Non-Empty strings, False in quotations and single spaces are True.",
                 },
                 {
                     "question": "What does 0.1 + 0.2 == 0.3 gives?",
                     "options": [True, False, "Error", None],
                     "answer": 1,
-                    "hint": "Think of comparison operators."
+                    "hint": "Think of comparison operators.",
                 },
                 {
                     "question": "What does print(type(True+True)) shows?",
                     "options": ["<class 'bool'>", "<class 'int'>", "<class 'str'>", "Error" ],
                     "answer": 1,
-                    "hint": "God help those who study hard, and think even harder."
+                    "hint": "God help those who study hard, and think even harder.",
                 }
             ],
             "loops": [
                 {
                     "question": "How many times does a loop over range(4)?",
                     "options": [3, 4,5,"Forever"],
-                    "answer": 1
+                    "answer": 1,
                 },
                 {
                     "question": "What does range(1,4) produce?",
                     "options": [[1,2,3,4], [0,1,2,3], [1,2,3], [2,3,4]],
-                    "answer": 2
+                    "answer": 2,
                 },
                 {
                     "question": "Which keyword leaves a loop immediately?",
                     "options": ["continue", "break", "pass", "skip"],
-                    "answer": 1
+                    "answer": 1,
                 },
                 {
                     "question": "What does continue do inside a loop?",
@@ -96,7 +103,7 @@ LEVELS = {
                                 "Skips the rest of this round and goes to the next",
                                 "Restarts the program",
                                 "Nothing"],
-                    "answer": 1
+                    "answer": 1,
                 },
                 { 
                     "question": "How many times does print run?",
@@ -107,12 +114,12 @@ LEVELS = {
                         "    x -= 2",
                     ],
                     "options": [2, 3, 4, 5],
-                    "answer": 1
+                    "answer": 1,
                 },
                 {
                     "question": "What does range(10,0,-3) gives?",
                     "options" : [[10,7,4,1],[10,7,4],[9,6,3],[10,7,4,1,-2]],
-                    "answer": 0
+                    "answer": 0,
                 },
                 {
                     "question": "What is total at the end?",
@@ -123,7 +130,7 @@ LEVELS = {
                         "continue",
                         "total += i"],
                     "options": [9,15,6,8],
-                    "answer": 0
+                    "answer": 0,
                 },
                 {
                     "question": "Which loop never runs?",
@@ -131,19 +138,19 @@ LEVELS = {
                                 "for i in range(1):",
                                 "for i in range(-1,0):",
                                 "while True:"],
-                    "answer": 0
+                    "answer": 0,
                 },
                 {
                     "question": "How many times is 'HI' printed?",
                     "code": ["n=0","while n>1:","n//2","print('HI')"],
                     "options": [4,5,3,2],
-                    "answer": 2
+                    "answer": 2,
                 },
                 {
                     "question": "What is printed?",
                     "code": ["for i in range(3):", "i=i+10", "print(i)"],
                     "options": [2,12,10,3],
-                    "answer": 1
+                    "answer": 1,
                 }
 
             ],
@@ -151,72 +158,130 @@ LEVELS = {
                 {
                     "question": "For name=['Ana', 'Bo', 'Cy'], what is name[1]?",
                     "options": ['Ana', 'Bo', 'IndexError', 'Cy'],
-                    "answer": 1
+                    "answer": 1,
                 },
                 {
                     "question": "What is len([1,2,3,4])?",
                     "options": [3,4,5,1],
-                    "answer": 1
+                    "answer": 1,
                 },
                 {
                     "question": "Which method adds an item to the end of a list?",
                     "options": ['add()', 'append()', 'insert_end()', 'push()'],
-                    "answer": 1
+                    "answer": 1,
                 },
                 {
                     "question": "For nums = [1,2,3], what is nums[-1]?",
                     "options": [1,3,'An error', -1],
-                    "answer" : 1
+                    "answer" : 1,
                 },
                 {
                     "question": "How many times does print run?",
                     "code": ["for i in range(3)", "for j in range(2)", "print(i,j)"],
                     "options": [5,6,8,9],
-                    "answer": 1
+                    "answer": 1,
                 },
                 {
                     "question": "What is [1,2,3,4,5][1:4]?",
                     "options": [[2,3,4], [1,2,3,4], [1,2,3],[2,4]],
-                    "answer": 0
+                    "answer": 0,
                 },
                 {
                     "question": "For grid = [[1,2,3], [4,5,6]], what is len(grid[0]) + len(grid)?",
                     "options": [5,6,3,2],
-                    "answer": 1
+                    "answer": 1,
                 },
                 {
                     "question": "What does it print?",
                     "code": ["x=[[0]*2]*2", "x[0][0]=1", "print(x)"],
                     "options": ["[[1, 0], [0, 0]]", "[[1, 1], [1, 1]]", 
                                 "[[1, 0], [1, 0]]","An error"],
-                    "answer": 2
+                    "answer": 2,
                 }
             ],
         },
     },
+
+    #LEVEL TYPE 2
+
     "debug": {
         "title": "Case Files",
         "topics": {
             "data types": [
-                # {"buggy": "", "answers": [], "hint": ""},
+                {
+                    "question": "Should print Age: 15, but it crashes. "
+                                "Fix the line.",
+                    "code": ['print("Age: " + 15)'],
+                    "answers": ['print("Age: " + str(15))',
+                                'print("Age:", 15)'],
+                },
             ],
-            "loops": [],
-            "nested loops and lists": [],
+            "loops": [
+                {
+                    "question": "Should print 1 to 5, but it stops at 4. "
+                                "Fix the first line.",
+                    "code": ["for i in range(1, 5):", "    print(i)"],
+                    "answers": ["for i in range(1, 6):"],
+                },
+            ],
+            "nested loops and lists": [
+                {
+                    "question": "Should add 4 to the list, but it crashes. "
+                                "Fix the second line.",
+                    "code": ["nums = [1, 2, 3]", "nums.add(4)"],
+                    "answers": ["nums.append(4)"],
+                },
+            ],
         },
     },
+
+    #LEVEL TYPE 3
+
     "output": {
         "title": "Interrogation",
         "topics": {
             "data types": [
-                # {"code": "", "answers": [], "hint": ""},
+                {
+                    "question": "What does this code print?",
+                    "code": ['print("5" + "3")'],
+                    "answers": ["53"],
+                    "hint": "Are those numbers or text?",
+                },
             ],
-            "loops": [],
-            "nested loops and lists": [],
+            "loops": [
+                {
+                    "question": "What does this code print?",
+                    "code": [
+                        "total = 0",
+                        "for i in range(1, 5):",
+                        "    total += i",
+                        "print(total)",
+                    ],
+                    "answers": ["10"],
+                    "hint": "Add up every value of i.",
+                },
+            ],
+            "nested loops and lists": [
+                {
+                    "question": "What does this code print?",
+                    "code": [
+                        "for i in range(2):",
+                        "    for j in range(2):",
+                        "        print(i, j)",
+                    ],
+                    "answers": ["0 0 0 1 1 0 1 1"],
+                    "hint": "The inner loop restarts every round.",
+                }
+            ],
         },
     },
 }
 
-# One dictionary for all memes (used by Case Files only).
+# One dictionary for all memes (used by title: Case Files only).
 MEMES = {
-    # "meme1": {"image": "memes/meme1.png", "clues": []},
+    "meme1": {"image": "meme1.jpg"},
+    "meme2": {"image": "meme2.jpg"},
+    "meme3": {"image": "meme3.jpg"},
+    "meme4": {"image": "meme4.jpg"},
+    "meme5": {"image": "meme5.jpg"},
 }

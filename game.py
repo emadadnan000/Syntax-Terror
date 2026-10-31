@@ -53,6 +53,11 @@ def main():
     score and show the leaderboard."""
     pass
 
+def pick_meme(last_meme):
+    """Return a random key from MEMES. Try not to return
+    last_meme again."""
+    pass
+
 
 if __name__ == "__main__":
     main()
