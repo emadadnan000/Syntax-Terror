@@ -7,6 +7,9 @@
 #answer serves as key holding the value number on which the correct answer lies on options index.
 
 #<--FOR debug-->
+#code key is used to display code in the game.
+#answers hold the list of one or more than one possibilities of correct answer.
+
 #<--FOR interrogation-->
 
 LEVELS = {
@@ -126,9 +129,9 @@ LEVELS = {
                     "code": [
                         "total = 0",
                         "for i in range(1,6):",
-                        "if i % 2 == 0",
-                        "continue",
-                        "total += i"],
+                        "    if i % 2 == 0:",
+                        "        continue",
+                        "    total += i"],
                     "options": [9,15,6,8],
                     "answer": 0,
                 },
@@ -142,13 +145,18 @@ LEVELS = {
                 },
                 {
                     "question": "How many times is 'HI' printed?",
-                    "code": ["n=0","while n>1:","n//2","print('HI')"],
+                    "code": ["n=0",
+                            "while n>1:",
+                            "    n//2",
+                            "    print('HI')"],
                     "options": [4,5,3,2],
                     "answer": 2,
                 },
                 {
                     "question": "What is printed?",
-                    "code": ["for i in range(3):", "i=i+10", "print(i)"],
+                    "code": ["for i in range(3):", 
+                            "    i=i+10", 
+                            "    print(i)"],
                     "options": [2,12,10,3],
                     "answer": 1,
                 }
@@ -177,7 +185,9 @@ LEVELS = {
                 },
                 {
                     "question": "How many times does print run?",
-                    "code": ["for i in range(3)", "for j in range(2)", "print(i,j)"],
+                    "code": ["for i in range(3):", 
+                            "    for j in range(2):", 
+                            "        print(i,j)"],
                     "options": [5,6,8,9],
                     "answer": 1,
                 },
@@ -215,6 +225,54 @@ LEVELS = {
                     "answers": ['print("Age: " + str(15))',
                                 'print("Age:", 15)'],
                 },
+                {
+                    "question": "Should store the text Zara in name, but it crashes.",
+                    "code": ["name: zara"],
+                    "answers":['name = "Zara"'],
+                },
+                {
+                    "question": "Should print 8, but crashes.",
+                    "code": ['print("5" + 3)'],
+                    "answers": ["print(5+3)", "print(int('5')+3)"],
+                },
+                {
+                    "question": "Should add 1 to the number user types in, but it fails.",
+                    "code": ["total = input('Number:') + 1"],
+                    "answers": ["total = int(input('Number:')) + 1"],
+                },
+                {
+                    "question": "Should print 10(rounded), but it prints 9. Fix the second line.",
+                    "code": ["price = 9.99", "print(int(price))"],
+                    "answers": ["print(round(price))"],
+                },
+                {
+                    "question": "Should print 3, but it prints 3.5.",
+                    "code": ["print(7/2)"],
+                    "answers": ["print(7//2)"],
+                },
+                {
+                    "question": "Should print 12, but it prints 3333. Fix the last line.",
+                    "code": ["a = '3'", "b = '4'", "print(a*b)"],
+                    "answers" : ["print(int(a) * b)"],
+                },
+                {
+                    "question": "Should print nothing, because is_ready is False, but it prints Go!."
+                                "Fix the first line.",
+                    "code": ["is_ready = 'False'", 
+                            "if is_ready:",
+                            "    print('Go!')"],
+                    "answers": ["is_ready = False"],
+                },
+                {
+                    "question": "Should print True, but it prints False.",
+                    "code": ["print(0.1 + 0.2 == 0.3)"],
+                    "answers": ["print(round(0.1 + 0.2, 1) == 0.3)"],
+                },
+                {
+                    "question": "Should print 3, but it crashes.",
+                    "code": ["print(int('3.7'))"],
+                    "answers": ["print(int('3.7'))"],
+                }
             ],
             "loops": [
                 {
@@ -223,6 +281,58 @@ LEVELS = {
                     "code": ["for i in range(1, 5):", "    print(i)"],
                     "answers": ["for i in range(1, 6):"],
                 },
+                {
+                    "question": "Should print 0,1,2. But it crashes. Fix the first line.",
+                    "code": ["for i in range(3):", "    print(i)"],
+                    "answers": ["for i in range(3):"],
+                },
+                {
+                    "questions": "Should print 0 to 4, but it crashes. Fix the first line.",
+                    "code": ["for i in range 5:", "    print(i)"],
+                    "answers": ["for i in range(5):"],
+                },
+                {
+                    "question": "Should count down 3,2,1 and stop, but it never ends."
+                                "Add a missing line.",
+                    "code": ["n=3", "while n>0:","    print(n)"],
+                    "answers": ["    n -= 1", "    n=n-1"],
+                },
+                {
+                    "question": "Should print 6, but it prints 3. Fix the line inside the loop.",
+                    "code": ["total = 0","for i in range(1,4):","    total=i","print(total)"],
+                    "answers": ["    total+=i","    total = total+i"],
+                },
+                {
+                    "question": "Should print only 2,4,6, but it prints 2 to 6. Fix the first line.",
+                    "code": ["for i in range(2,7):","    print(i)"],
+                    "answers": ["for i in range(2,7,2):"],
+                },
+                {
+                    "question": "Should print 10 down to 1, but it stops at 2. Fix the first line.",
+                    "code": ["for i in range(10,1,-1):","    print(i)"],
+                    "answers": ["for i in range(10,0,-1):"],
+                },
+                {
+                    "question": "Should print 15, but it prints 10, I wonder why!..",
+                    "code": ["total = 0", "for i in range(5):", "    total+=i","print(total)"],
+                    "answers": ["for i in range(1,6):"],
+                },
+                {
+                    "question": "Should print only the first multiple of 7 (which is 7) "
+                                "and then stop, but it prints all of them. Add the missing line.",
+                    "code":["for i in range(1, 51):","    if i % 7 == 0:","    print(i)"],
+                    "answers": ["    break"],
+                },
+                {
+                    "question": "Should print 10(sum of the digits of 1234), but the answer is wrong."
+                    "Fix the line inside the loop.",
+                    "code": ["n = 1234",
+                        "total=0", 
+                        "while n>0:",
+                        "    total+=n%10",
+                        "    n=n/10",
+                        "print(total)"]
+                }
             ],
             "nested loops and lists": [
                 {
@@ -245,7 +355,6 @@ LEVELS = {
                     "question": "What does this code print?",
                     "code": ['print("5" + "3")'],
                     "answers": ["53"],
-                    "hint": "Are those numbers or text?",
                 },
             ],
             "loops": [
@@ -258,7 +367,6 @@ LEVELS = {
                         "print(total)",
                     ],
                     "answers": ["10"],
-                    "hint": "Add up every value of i.",
                 },
             ],
             "nested loops and lists": [
@@ -270,7 +378,6 @@ LEVELS = {
                         "        print(i, j)",
                     ],
                     "answers": ["0 0 0 1 1 0 1 1"],
-                    "hint": "The inner loop restarts every round.",
                 }
             ],
         },
