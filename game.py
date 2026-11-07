@@ -9,7 +9,6 @@ def clean(text):
     text=text.lower()
     text=text.replace(" ","")
     return text
-    pass
 
 
 def check_mcq(question, choice):
