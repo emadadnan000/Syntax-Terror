@@ -14,12 +14,19 @@ def clean(text):
 def check_mcq(question, choice):
     """Return True if the player's choice (typed as 1-4) matches
     question["answer"]. Remember the answer starts at 0."""
+    if choice.isdigit() == False:
+        return False
+    number = int(choice)
+    if number-1 == question['answer']:
+        return True
+    return False
     pass
 
 
 def check_typed(question, player_answer):
     """Return True if the cleaned answer matches any cleaned
     item in question["answers"]. Used by debug and output."""
+    
     pass
 
 
