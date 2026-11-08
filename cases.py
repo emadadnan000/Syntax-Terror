@@ -337,11 +337,56 @@ LEVELS = {
             ],
             "nested loops and lists": [
                 {
-                    "question": "Should add 4 to the list, but it crashes. "
-                                "Fix the second line.",
-                    "code": ["nums = [1, 2, 3]", "nums.add(4)"],
+                    "question": "Should print mango, but it crashes.",
+                    "code": ["fruits['apple', 'mango']", "print(fruits[2])"],
+                    "answers": ["print(fruits[1])", "print(fruits[-1])"],
+                },
+                {
+                    "question": "Should add to 4 to the list, but it crashes. Fix the second line.",
+                    "code": ["num = [1,2,3]", "num.add(4)"],
                     "answers": ["nums.append(4)"],
                 },
+                {
+                    "question": "Should print 3, but it crashes. Fix the second line.",
+                    "code": ["num = [1,2,3]", "print(len(num))"],
+                    "answers": ["print(len[nums])"],
+                },
+                {
+                    "question": "Should print 3 rows of 3 stars, but it prints one long row of 9."
+                                "Add the missing line.",
+                    "code": ["for i in range(3):",
+                            "    for j in range(3):", 
+                            "        print('*', end='')"],
+                    "answers": ["    print()"],
+                },
+                {
+                    "question": "Should print 3, but it crashes.",
+                    "code": ["grid=[[1,2],[3,4]]","print(grid[2][0])"],
+                    "answers": ["print(gride[1][0])"],
+                },
+                {
+                    "question": "Should print 4,5,6, but it crashes at the end. Fix the second line.",
+                    "code": ["nums=[4,5,6]", "for i in range(len(nums)+1):","    print(nums[i])"],
+                    "answers": ["for i in range(len(nums)):"],
+                },
+                {
+                    "question": "Should print a staircase of 1,2 and 3 stars, but the first line is empty."
+                                "Fix the print line.",
+                    "code": ["for i in range(3):", "    print('*'*i)"],
+                    "answers": ["    print('*'*(i+1))"],
+                },
+                {
+                    "question": "Should print 10, but it crashes. Make a fix in line 5 so it adds every number.",
+                    "code": ["grid = [[1, 2], [3, 4]", 
+                             "total = 0",
+                             "for row in grid:",
+                             "    for n in row:"
+                             "        total = row",
+                             "print(total)"],
+                    "answers": ["total += n", "total = total + n"]
+                }
+
+
             ],
         },
     },
