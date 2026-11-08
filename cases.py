@@ -1,16 +1,20 @@
-#<----------CODE DESCRIPTION----------->
+#<---------------------------------------------FILE DESCRIPTION------------------------------------->
 #All game content lives here as dictionaries and lists.
 
-#<--FOR multiple-choice-questions-->
-#code key is used for the window code to be displayed in the game.
-#options key's value is a list of which each element will be displayed as an option of MCQ.
-#answer serves as key holding the value number on which the correct answer lies on options index.
+#<--dict multiple-choice-questions-->
+# code key is used for the window code to be displayed in the game.
+# options key's value is a list of which each element will be displayed as an option of MCQ.
+# answer serves as key holding the value number on which the correct answer lies on options index.
 
-#<--FOR debug-->
-#code key is used to display code in the game.
-#answers hold the list of one or more than one possibilities of correct answer.
+#<--dict debug-->
+# code key is used to display code in the game.
+# answers hold the list of one or more than one possibilities of correct answer.
 
-#<--FOR interrogation-->
+#<--dict interrogation-->
+# code holds the list that will be shown in the display window 
+# answers hold the answer to that question, the data type is string.
+#<-------------------------------------------------------------------------------------------------->
+
 
 LEVELS = {
 
@@ -383,10 +387,22 @@ LEVELS = {
                              "    for n in row:"
                              "        total = row",
                              "print(total)"],
-                    "answers": ["total += n", "total = total + n"]
-                }
-
-
+                    "answers": ["total += n", "total = total + n"],
+                },
+                {
+                    "question": "Should print [[1,0],[0,0]], but both rows change.Fix the loop line.",
+                    "code": ["grid = []", "for ch in grid:","    grid.append([0]*2)"],
+                    "answers": ["for i in range(2):"],
+                },
+                {
+                    "question": "It should remove all even numbers. Fix the loop line.",
+                    "code": ["nums = [2,4,6,7]", 
+                            "for n in nums:",
+                            "    if n % 2==0:",
+                            "        nums.remove(n):",
+                            "print(nums)"],
+                    "answers": ["for n in nums[:]:"],
+                },
             ],
         },
     },
@@ -400,10 +416,70 @@ LEVELS = {
                 {
                     "question": "What does this code print?",
                     "code": ['print("5" + "3")'],
-                    "answers": ["53"],
+                    "answers": "53",
+                },
+                {
+                    "question": "What does this code prints?",
+                    "code": ["print(7//2)"],
+                    "answers": "3",
+                },
+                {
+                    "question": "What does this code print?",
+                    "code": ["len('python')"],
+                    "answers": "6",
+                },
+                {
+                    "question": "What does this code print?",
+                    "code": ["x=10","y=3","print(x%y)"],
+                    "answers": "1",
+                },
+                {
+                    "question": "What does this code print?",
+                    "code": ["print(int('4') + int('6'))"],
+                    "answers": "10",
+                },
+                {
+                    "question": "What does this code output?",
+                    "code": ["print('ab'*3)"],
+                    "answers": "ababab",
+                },
+                {
+                    "question": "What does this code output?",
+                    "code": ["print(10/5)"],
+                    "answers": "2.0",
+                },
+                {
+                    "question": "What does this code outputs?",
+                    "code": ["print(round(2.5), round(3.5))"],
+                    "answers": '2 4',
+                },
+                {
+                    "question": "What does this code prints?",
+                    "code": ["a='7'", "b=int(a)+1", "print(a+str(b))"],
+                    "answer": "7 8",
+                },
+                {
+                    "question": "What does this code output?",
+                    "code": ["print(bool(''), bool(' '), bool(0), bool('0'))"],
+                    "answers": "False True False True",
                 },
             ],
             "loops": [
+                {
+                    "question": "What does this code prints?",
+                    "code": ["for i in range(3):","    print(i)"],
+                    "answers": "0 1 2",
+                },
+                {
+                    "question": "What does this code print?",
+                    "code": ["for i in range(1,4):", "    print(i*2)"],
+                    "answers": "2 4 6",
+                },
+                {
+                    "question": "What does this code prints?",
+                    "code": ["n=3","while n>0:","    n-=1","print(n)"],
+                    "answers": "0",
+                },
                 {
                     "question": "What does this code print?",
                     "code": [
@@ -412,10 +488,76 @@ LEVELS = {
                         "    total += i",
                         "print(total)",
                     ],
-                    "answers": ["10"],
+                    "answers": "10",
+                },
+                {
+                    "question": "What does this code print?",
+                    "code": ["for i in range(10,0,-3):","    print(i)"],
+                    "answers": "10 7 4 1",
+                },
+                {
+                    "question": "What does this code output?",
+                    "code": ["for i in range(5):", 
+                            "    if i == 3:",
+                            "        break",
+                            "    print(i)"],
+                    "answers": "0 1 2",
+                },
+                {
+                    "question": "What does this code output?",
+                    "code": ["for i in range(5):", 
+                            "    if i % 3:",
+                            "        continue",
+                            "    print(i)"],
+                    "answers": "1 3",
+                },
+                {
+                    "question": "What does this code prints?",
+                    "code": ["x = 1",
+                             "while x < 50:",
+                             "    x *=3",
+                             "print(x)"],
+                    "answers": "81",
+                },
+                {
+                    "question": "What does this code print?",
+                    "code": ["count =0",
+                             "for i in range(1,21):",
+                             "    if i%3 == 0 and i%5 != 0:",
+                             "        count += 1",
+                             "print(count)"],
+                    "answers": "5",
+                },
+                {
+                    "question": "What does this prints?",
+                    "code": ["n = 6",
+                            "steps = 0",
+                            "while n != 1:",
+                            "    if n % 2 == 0:"
+                            "        n = n // 2",
+                            "    else:",
+                            "        n = 3 * n + 1",
+                            "    steps += 1",
+                            "print(steps)"],
+                    "answers": "8",
                 },
             ],
             "nested loops and lists": [
+                {
+                    "question": "What does this code prints?",
+                    "code": ["nums = [4,5,6]", "print(nums[0])"],
+                    "answers": "4",
+                },
+                {
+                    "question": "What does this output?",
+                    "code": ["nums = [1,2]", "nums.append(3)","print(len(nums))"],
+                    "answers": "3",
+                },
+                {
+                    "question": "What does this code output?",
+                    "code": ["print([1,2,3][-1])"],
+                    "answers": "3",
+                },
                 {
                     "question": "What does this code print?",
                     "code": [
@@ -424,7 +566,48 @@ LEVELS = {
                         "        print(i, j)",
                     ],
                     "answers": ["0 0 0 1 1 0 1 1"],
-                }
+                },
+                {
+                    "question": "What does this code output?",
+                    "code": ["grid[[1,2],[3,4]]", "print(grid[1][0])"],
+                    "answers": "3",
+                },
+                {
+                    "question": "What does this code output?",
+                    "code": ["nums = [10,20,30,40]", "print(nums[1:3])"],
+                    "answers": "[20,30]",
+                },
+                {
+                    "question": "What does this code output?",
+                    "code": ["for i in range(3)","    print('*'*(i+1))"],
+                    "answers": "* ** ***",
+                },
+                {
+                    "question": "What does this code prints?",
+                    "code": ["count =0",
+                             "for i in range(1,4):",
+                             "    for j in range(i,4):",
+                             "        count+=1",
+                             "print(count)"],
+                    "answers": "6",
+                },
+                {
+                    "question": "What does this code output?",
+                    "code": ["a=[1,2]",
+                             "b = a",
+                             "b.append(3)",
+                             "print(a, len(b))"],
+                    "answers": "[1,2,3] 3",
+                },
+                {
+                    "question": "What does this print?",
+                    "code": ["nums = [2,4,6,7]",
+                             "for n in nums:",
+                             "    if n % 2 == 0:",
+                             "        nums.remove(n)",
+                             "print(nums)"],
+                    "answers": "[4,7]"
+                },
             ],
         },
     },
