@@ -1,5 +1,4 @@
 # Saving, sorting and showing scores.
-# FOR EMAD
 
 import json
 
