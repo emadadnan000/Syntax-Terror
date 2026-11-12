@@ -1,13 +1,13 @@
-# Saving, sorting and showing scores.
-# FOR EMAD
+#<---------------------FILE DESCRIPTION-------------------------->
+#Saving, sorting and showing scores.
 
 import json
 
+#file to display on leaderboard.
 SCORES_FILE = "score.json"
 
-
+#Read the saved scores from the file and return a list.
 def load_scores():
-    """Read the saved scores from the file and return a list."""
     try:
         with open(SCORES_FILE, "r") as f:
             content = f.read().strip()
@@ -17,9 +17,8 @@ def load_scores():
     except (FileNotFoundError, json.JSONDecodeError): # no file and corrupted
         return []
 
-
+#Add one result to the list and save the file.
 def add_score(name, test_type, topic, score):
-    """Add one result to the list and save the file."""
     # Build a dictionary for this one result.
     entry = {
     "name": name,
@@ -37,14 +36,15 @@ def add_score(name, test_type, topic, score):
 def get_score(entry):
     return entry["score"]
 
+#Return the scores from the highest to lowest.
 def sort_scores(scores):
-    """Return the scores from highest to lowest."""
     # sorted() makes a new sorted list without changing the original.
     # reverse=True means highest first.
     return sorted(scores, key=get_score, reverse=True)
 
+
+#Print the top scores neatly.
 def show_leaderboard(scores):
-    """Print the top scores neatly."""
     sorted_scores = sort_scores(scores)
     for entry in sorted_scores[:3]: # only top 3
         print(f"{entry['name']} | ({entry['topic']}) | {entry['score'] }")
