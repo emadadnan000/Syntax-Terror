@@ -49,9 +49,18 @@ def calculate_score(seconds_taken, streak):
     streak_bonus = streak * 10
     return base_score + speed_bonus + streak_bonus 
 
-
+#prints the question and code (if there is) then prints the options
 def show_question(question):
-    """Print the question, its code lines and options."""
+    print(question["question"])
+    if "code" in question:
+        for line in question["code"]:
+            print(line)
+    if "options" in question:
+        number = 1
+        for line in question["options"]:
+            print(f"{number},{option}")
+            number+=1
+
     pass
 
 
@@ -61,14 +70,32 @@ def run_set(questions, index, score, streak):
     the final score."""
     pass
 
-
+#takes user input to decide which test game is going to be played
 def choose_test_type():
-    """Show the test types and return the one the player picks."""
+    keys = list(LEVELS.keys())
+    number = 1
+    for i in keys:
+        print(f"{number}, {LEVELS[key]["title"]}")
+        number+=1
+
+    choice = input("Enter number: ")
+    index = int(choice)-1
+
+    return keys[index]
     pass
 
-
+#takes user input to decide which topic user wants to be tested for
 def choose_topic(test_type):
-    """Show the topics of that test type and return the pick."""
+    topics = list(LEVELS[test_type]["topics"].keys())
+    number=1
+    for i in topics:
+        print(f"{number}, {i}")
+        number+=1
+
+    choice = input("Enter number: ")
+
+    index = int(choice)-1
+    return topics[index]
     pass
 
 
