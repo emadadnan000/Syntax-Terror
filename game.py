@@ -27,16 +27,25 @@ def check_typed(question, player_answer):
     """Return True if the cleaned answer matches any cleaned
     item in question["answers"]. Used by debug and output."""
     
+    
     pass
 
 
 def calculate_score(seconds_taken, streak):
     """Return the points for one correct answer."""
+    seconds = int(seconds_taken)
+    speed_bonus = max(0,20-seconds)*2
+    streak_bonus = min(streak,5) * 10
+    return 100+speed_bonus+streak_bonus
     pass
 
 
 def show_question(question):
     """Print the question, its code lines and options."""
+    
+    
+
+
     pass
 
 
