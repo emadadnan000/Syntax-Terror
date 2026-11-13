@@ -1,5 +1,5 @@
 # The game logic: menus, checking answers, scoring, recursion.
-#FOR ROMMAN
+
 from cases import LEVELS, MEMES
 import leaderboard
 
@@ -8,6 +8,7 @@ import leaderboard
 def clean(text):
     text=text.lower()
     text=text.replace(" ","")
+    text = text.replace("'", '"')
     return text
 
 
@@ -47,7 +48,7 @@ def calculate_score(seconds_taken, streak):
     base_score = 100
     speed_bonus = max(0, 30-seconds_taken)
     streak_bonus = streak * 10
-    return base_score + speed_bonus + streak_bonus 
+    return int(base_score + speed_bonus + streak_bonus) 
 
 #prints the question and code (if there is) then prints the options
 def show_question(question):
@@ -58,10 +59,9 @@ def show_question(question):
     if "options" in question:
         number = 1
         for line in question["options"]:
-            print(f"{number},{option}")
+            print(f"{number},{line}")
             number+=1
 
-    pass
 
 
 def run_set(questions, index, score, streak):
@@ -74,15 +74,15 @@ def run_set(questions, index, score, streak):
 def choose_test_type():
     keys = list(LEVELS.keys())
     number = 1
-    for i in keys:
-        print(f"{number}, {LEVELS[key]["title"]}")
+    for key in keys:
+        print(f"{number}, {LEVELS[key]['title']}")
         number+=1
 
-    choice = input("Enter number: ")
-    index = int(choice)-1
-
-    return keys[index]
-    pass
+    while True:
+        choice = input("Enter number: ")
+        if choice.isdigit() and 1 <= int(choice) <= len(keys):
+            return keys[int(choice) - 1]
+        print("Please enter a number from the list.")
 
 #takes user input to decide which topic user wants to be tested for
 def choose_topic(test_type):
@@ -92,21 +92,20 @@ def choose_topic(test_type):
         print(f"{number}, {i}")
         number+=1
 
-    choice = input("Enter number: ")
+    while True:
+        choice = input("Enter number: ")
+        if choice.isdigit() and 1 <= int(choice) <= len(topics):
+            return topics[int(choice) - 1]
+        print("Please enter a number from the list.")
 
-    index = int(choice)-1
-    return topics[index]
-    pass
-
-
+#Ask for a name, run the menus, play a set, save the
+#score and show the leaderboard.
 def main():
-    """Ask for a name, run the menus, play a set, save the
-    score and show the leaderboard."""
     pass
 
+#Return a random key from MEMES. Try not to return
+#last_meme again.
 def pick_meme(last_meme):
-    """Return a random key from MEMES. Try not to return
-    last_meme again."""
     pass
 
 
