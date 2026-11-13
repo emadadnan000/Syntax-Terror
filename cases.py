@@ -71,7 +71,7 @@ LEVELS = {
                 },
                 {
                     "question": "Which of these is False?",
-                    "options": ['bool("False")', 'bool("")', 'bool(False)', 'bool(0.0)'],
+                    "options": ['bool("False")', 'bool(" ")', 'bool([0])', 'bool(0.0)'],
                     "answer": 3,
                     "hint": "Non-Empty strings, False in quotations and single spaces are True.",
                 },
@@ -149,9 +149,9 @@ LEVELS = {
                 },
                 {
                     "question": "How many times is 'HI' printed?",
-                    "code": ["n=0",
+                    "code": ["n=10",
                             "while n>1:",
-                            "    n//2",
+                            "    n=n//2",
                             "    print('HI')"],
                     "options": [4,5,3,2],
                     "answer": 2,
@@ -160,7 +160,7 @@ LEVELS = {
                     "question": "What is printed?",
                     "code": ["for i in range(3):", 
                             "    i=i+10", 
-                            "    print(i)"],
+                            "print(i)"],
                     "options": [2,12,10,3],
                     "answer": 1,
                 }
@@ -203,7 +203,7 @@ LEVELS = {
                 {
                     "question": "For grid = [[1,2,3], [4,5,6]], what is len(grid[0]) + len(grid)?",
                     "options": [5,6,3,2],
-                    "answer": 1,
+                    "answer": 0,
                 },
                 {
                     "question": "What does it print?",
@@ -291,7 +291,7 @@ LEVELS = {
                     "answers": ["for i in range(3):"],
                 },
                 {
-                    "questions": "Should print 0 to 4, but it crashes. Fix the first line.",
+                    "question": "Should print 0 to 4, but it crashes. Fix the first line.",
                     "code": ["for i in range 5:", "    print(i)"],
                     "answers": ["for i in range(5):"],
                 },
@@ -425,7 +425,7 @@ LEVELS = {
                 },
                 {
                     "question": "What does this code print?",
-                    "code": ["len('python')"],
+                    "code": ["print(len('python'))"],
                     "answers": "6",
                 },
                 {
@@ -456,7 +456,7 @@ LEVELS = {
                 {
                     "question": "What does this code prints?",
                     "code": ["a='7'", "b=int(a)+1", "print(a+str(b))"],
-                    "answer": "7 8",
+                    "answer": "78",
                 },
                 {
                     "question": "What does this code output?",
@@ -506,7 +506,7 @@ LEVELS = {
                 {
                     "question": "What does this code output?",
                     "code": ["for i in range(5):", 
-                            "    if i % 3:",
+                            "    if i % 2 == 0:",
                             "        continue",
                             "    print(i)"],
                     "answers": "1 3",
