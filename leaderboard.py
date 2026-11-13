@@ -9,8 +9,8 @@ SCORES_FILE = "score.json"
 #Read the saved scores from the file and return a list.
 def load_scores():
     try:
-        with open(SCORES_FILE, "r") as f:
-            content = f.read().strip()
+        with open(SCORES_FILE, "r") as file:
+            content = file.read().strip()
             if not content:
                 return []
             return json.loads(content) # converts json string into list of dicts
