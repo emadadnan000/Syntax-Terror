@@ -45,7 +45,17 @@ def sort_scores(scores):
 
 #Print the top scores neatly.
 def show_leaderboard(scores):
-    sorted_scores = sort_scores(scores)
-    for entry in sorted_scores[:3]: # only top 3
-        print(f"{entry['name']} | ({entry['topic']}) | {entry['score'] }")
+    matching = []
+    for entry in sort_scores(scores):
+        if entry["test_type"] == test_type and entry["topic"] == topic:
+            matching.append(entry)
+    if not matching:
+        print("No scores yet.")
+        return
+    rank = 1
+    for entry in matching[:3]:
+        print(f"{rank}. {entry['name']} | {entry['score']}")
+        rank += 1
+
+    
 
