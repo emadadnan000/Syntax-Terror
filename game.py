@@ -65,9 +65,6 @@ def show_question(question):
 
 
 def run_set(questions, index, score, streak):
-    """Ask question number `index`, then call itself for the
-    next one. Stop when there are no questions left and return
-    the final score."""
     pass
 
 #takes user input to decide which test game is going to be played
