@@ -336,7 +336,7 @@ LEVELS = {
                         "    total+=n%10",
                         "    n=n/10",
                         "print(total)"],
-                    "answer": ["    n = n // 10", "    n //= 10"]
+                    "answers": ["    n = n // 10", "    n //= 10"]
                 }
             ],
             "nested loops and lists": [
