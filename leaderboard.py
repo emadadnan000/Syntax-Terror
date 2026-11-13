@@ -44,7 +44,7 @@ def sort_scores(scores):
 
 
 #Print the top scores neatly.
-def show_leaderboard(scores):
+def show_leaderboard(scores, test_type, topic):
     matching = []
     for entry in sort_scores(scores):
         if entry["test_type"] == test_type and entry["topic"] == topic:
