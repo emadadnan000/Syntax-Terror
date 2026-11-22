@@ -1,5 +1,5 @@
 # The game logic: menus, checking answers, scoring, recursion.
-
+import random 
 from cases import LEVELS, MEMES
 import leaderboard
 
@@ -103,7 +103,7 @@ def main():
 #Return a random key from MEMES. Try not to return
 #last_meme again.
 def pick_meme(last_meme):
-    pass
+    pass 
 
 
 if __name__ == "__main__":
