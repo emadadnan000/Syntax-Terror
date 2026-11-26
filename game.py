@@ -137,7 +137,7 @@ def reveal_tile(meme, revealed, total):
 # are no questions left or the player types exit.
 # Returns (score, attempts). attempts is a list of dictionaries.
 # Pass meme (a key of MEMES) to turn on tiles for Case Files.
-def run_set(questions, index, score, streak):
+def run_set(questions, index, score, streak, attempts=None, meme=None):
     if attempts is None:
         attempts = []
     if index >= len(questions):
