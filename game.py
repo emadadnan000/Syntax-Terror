@@ -24,7 +24,8 @@ def clean(text):
 #question["answer"]. Remember the answer starts at 0.
 
 def check_mcq(question, choice):
-    if not str(choice).isdigit():
+    choice = str(choice).strip()
+    if not choice.isdigit():
         return False
     number = int(choice)
     if number-1 == question["answer"]:
@@ -178,7 +179,7 @@ def choose_test_type():
         number+=1
 
     while True:
-        choice = input("Enter number: ")
+        choice = input("Enter number: ").strip()
         if choice.isdigit() and 1 <= int(choice) <= len(keys):
             return keys[int(choice) - 1]
         print("Please enter a number from the list.")
@@ -192,7 +193,7 @@ def choose_topic(test_type):
         number+=1
 
     while True:
-        choice = input("Enter number: ")
+        choice = input("Enter number: ").strip()
         if choice.isdigit() and 1 <= int(choice) <= len(topics):
             return topics[int(choice) - 1]
         print("Please enter a number from the list.")
@@ -255,5 +256,39 @@ def main():
             print("Please enter a number from the list.")
 
 
+# -----------------------------------------#
+# TESTING YOUR CODE                        #
+# -----------------------------------------#
+# The code below runs only when this file is executed directly.
 if __name__ == "__main__":
-    main()
+    import sys
+
+    if "--test" in sys.argv:
+        # ----------------------------------------------#
+        # TESTING YOUR CODE ON VISIBLE TEST CASES       #
+        # Run `python game.py --test` and manually      #
+        # check whether the output matches expected.    #
+        # ----------------------------------------------#
+        print(clean("  HeLLo 'World' "))
+        # Should print:
+        # hello"world"
+
+        mcq = {"question": "Pick", "options": ["a", "b", "c"], "answer": 1}
+        print(check_mcq(mcq, " 2 "), check_mcq(mcq, "1"))
+        # Should print:
+        # True False
+
+        typed = {"question": "Fix", "answers": ["x = 1", "x=2"]}
+        print(check_typed(typed, " x = 1 "), check_typed(typed, "x = 3"))
+        # Should print:
+        # True False
+
+        print(calculate_score(0, 0), calculate_score(35, 2))
+        # Should print:
+        # 130 120
+
+        print(count_correct([{"correct": True}, {"correct": False}, {"correct": True}]))
+        # Should print:
+        # 2
+    else:
+        main()

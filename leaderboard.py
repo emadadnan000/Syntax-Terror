@@ -57,5 +57,40 @@ def show_leaderboard(scores, test_type, topic):
         print(f"{rank}. {entry['name']} | {entry['score']}")
         rank += 1
 
+
+# -----------------------------------------#
+# TESTING YOUR CODE                        #
+# -----------------------------------------#
+# The code below runs only when this file is executed directly.
+if __name__ == "__main__":
+    # ----------------------------------------------#
+    # TESTING YOUR CODE ON VISIBLE TEST CASES       #
+    # Run this file and manually check whether      #
+    # your function produces the expected output.   #
+    # ----------------------------------------------#
+    import os
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        SCORES_FILE = os.path.join(tmpdir, "score.json")
+
+        print(load_scores())
+        # Should print:
+        # []
+
+        add_score("alice", "mcq", "loops", 120)
+        add_score("bob", "mcq", "loops", 250)
+        add_score("carol", "debug", "strings", 300)
+
+        scores = load_scores()
+        print([s["name"] for s in sort_scores(scores)])
+        # Should print:
+        # ['carol', 'bob', 'alice']
+
+        show_leaderboard(scores, "mcq", "loops")
+        # Should print:
+        # 1. bob | 250
+        # 2. alice | 120
+
     
 

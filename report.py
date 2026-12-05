@@ -119,3 +119,44 @@ def build_retry_questions(user_attempts):
         if attempt["question"] not in retry:
             retry.append(attempt["question"])
     return retry
+
+
+# -----------------------------------------#
+# TESTING YOUR CODE                        #
+# -----------------------------------------#
+# The code below runs only when this file is executed directly.
+if __name__ == "__main__":
+    # ----------------------------------------------#
+    # TESTING YOUR CODE ON VISIBLE TEST CASES       #
+    # Run this file and manually check whether      #
+    # your function produces the expected output.   #
+    # ----------------------------------------------#
+    q1 = {"question": "Q1", "options": ["A", "B"], "answer": 1}
+    q2 = {"question": "Q2", "answers": ["x", "y"]}
+    sample_attempts = [
+        {"test_type": "mcq", "topic": "loops", "correct": True, "given": "2", "question": q1},
+        {"test_type": "mcq", "topic": "loops", "correct": False, "given": "1", "question": q1},
+        {"test_type": "mcq", "topic": "loops", "correct": False, "given": "1", "question": q1},
+        {"test_type": "debug", "topic": "strings", "correct": False, "given": "z", "question": q2},
+    ]
+
+    counts = count_results(sample_attempts)
+    print(counts)
+    # Should print:
+    # {'mcq': {'loops': {'correct': 1, 'total': 3}}, 'debug': {'strings': {'correct': 0, 'total': 1}}}
+
+    print(find_weakest(counts))
+    # Should print:
+    # ('mcq', 'loops', 0.3333333333333333)
+
+    print(correct_answer_text(q1))
+    # Should print:
+    # B
+
+    print(correct_answer_text(q2))
+    # Should print:
+    # x OR y
+
+    print(len(build_retry_questions(sample_attempts)))
+    # Should print:
+    # 2

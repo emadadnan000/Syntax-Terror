@@ -621,3 +621,26 @@ MEMES = {
     "meme4": {"image": "meme4.jpg"},
     "meme5": {"image": "meme5.jpg"},
 }
+
+
+# -----------------------------------------#
+# TESTING YOUR CODE                        #
+# -----------------------------------------#
+# The code below runs only when this file is executed directly.
+if __name__ == "__main__":
+    # ----------------------------------------------#
+    # TESTING YOUR CODE ON VISIBLE TEST CASES       #
+    # Run this file and manually check whether      #
+    # your function produces the expected output.   #
+    # ----------------------------------------------#
+    print("Levels:", list(LEVELS.keys()))
+    # Should print:
+    # Levels: ['lineup', 'debug', 'output'] (or all configured level keys)
+
+    for lvl, info in LEVELS.items():
+        total_q = sum(len(qs) for qs in info["topics"].values())
+        print(f"{lvl} ({info['title']}): {len(info['topics'])} topics, {total_q} questions")
+
+    print("Memes:", list(MEMES.keys()))
+    # Should print:
+    # Memes: ['meme1', 'meme2', 'meme3', 'meme4', 'meme5']

@@ -42,3 +42,35 @@ def get_user_attempts(username):
         if attempt.get("username") == username:
             mine.append(attempt)
     return mine
+
+
+# -----------------------------------------#
+# TESTING YOUR CODE                        #
+# -----------------------------------------#
+# The code below runs only when this file is executed directly.
+if __name__ == "__main__":
+    # ----------------------------------------------#
+    # TESTING YOUR CODE ON VISIBLE TEST CASES       #
+    # Run this file and manually check whether      #
+    # your function produces the expected output.   #
+    # ----------------------------------------------#
+    import os
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        ATTEMPTS_FILE = os.path.join(tmpdir, "attempts.json")
+
+        print(load_attempts())
+        # Should print:
+        # []
+
+        save_attempts("alice", "mcq", "loops", [{"correct": True, "given": "1"}])
+        save_attempts("bob", "debug", "strings", [{"correct": False, "given": "x"}])
+
+        print(len(load_attempts()))
+        # Should print:
+        # 2
+
+        print(get_user_attempts("alice"))
+        # Should print:
+        # [{'correct': True, 'given': '1', 'username': 'alice', 'test_type': 'mcq', 'topic': 'loops'}]

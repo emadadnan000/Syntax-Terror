@@ -68,7 +68,7 @@ def login(username, password):
     """Check a login. Return (True or False, message)."""
     username = username.strip()
     users = load_users()
-    if username not in users:
+    if username not in users or users[username] != scramble_password(password):
         return False, "Wrong username or password."
     return True, "Welcome back, "+ username+"!"
 
@@ -99,3 +99,40 @@ def login_menu():
                 return username.strip()
         else:
             print("Please enter a number from the list.")
+
+
+# -----------------------------------------#
+# TESTING YOUR CODE                        #
+# -----------------------------------------#
+# The code below runs only when this file is executed directly.
+if __name__ == "__main__":
+    # ----------------------------------------------#
+    # TESTING YOUR CODE ON VISIBLE TEST CASES       #
+    # Run this file and manually check whether      #
+    # your function produces the expected output.   #
+    # ----------------------------------------------#
+    import os
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        USERS_FILE = os.path.join(tmpdir, "users.json")
+
+        print(load_users())
+        # Should print:
+        # {}
+
+        print(check_new_account("ab", "1234", {}))
+        # Should print:
+        # Username needs at least 3 characters.
+
+        print(register("alice", "secret"))
+        # Should print:
+        # (True, 'Account Created!.')
+
+        print(login("alice", "secret"))
+        # Should print:
+        # (True, 'Welcome back, alice!')
+
+        print(login("alice", "wrong"))
+        # Should print:
+        # (False, 'Wrong username or password.')
