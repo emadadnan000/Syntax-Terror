@@ -115,7 +115,7 @@ td{padding:8px 6px;border-top:1px solid var(--line)}.sample{color:var(--mut);fon
 </section>
 
 <section id="s-game" class="scr" hidden>
-<div class="hud"><div class="cell"><small>Case</small><b id="hCase" style="font-size:20px"></b></div><div class="cell"><small>Time</small><b id="timer">0.0</b></div><div class="cell"><small>Score</small><b id="score">0</b></div><div class="cell"><small>Heat</small><span class="stars" id="stars"></span></div><button class="btn dark" id="bExit" style="margin-left:auto">Exit</button></div>
+<div class="hud"><div class="cell"><small>Case</small><b id="hCase" style="font-size:20px"></b></div><div class="cell"><small>Time</small><b id="timer">0.0</b></div><div class="cell"><small>Score</small><b id="score">0</b></div><div class="cell"><small>Streak</small><span class="stars" id="stars"></span></div><button class="btn dark" id="bExit" style="margin-left:auto">Exit</button></div>
 <div class="seg" id="seg"></div>
 <div class="play"><div class="card" id="qcard">
 <div class="nudge" id="nudge" role="alert" hidden><b>STILL THERE?</b> This question is waiting. Answer it, or exit to pick another mission.<div class="row"><button class="btn" id="bStay">Keep going</button><button class="btn dark" id="bLeave">Exit</button></div></div>
@@ -262,7 +262,7 @@ async function finish(){
   const b=$("#banner");b.textContent=win?"Case closed":"Case cold";b.className="banner "+(win?"win":"lose");
   $("#endSub").textContent=win?"You cracked it. The evidence speaks.":"The trail went cold. Study the mistakes and come back.";
   const st=$("#stats");st.textContent="";
-  [["Score",S.score],["Correct",S.correctCount+" / "+S.total],["Best heat",S.best]].forEach(x=>{
+  [["Score",S.score],["Correct",S.correctCount+" / "+S.total],["Best streak",S.best]].forEach(x=>{
     const c=el("div","card");c.appendChild(el("div","kicker",x[0]));const v=el("div","",x[1]);v.style.font="400 34px var(--disp)";c.appendChild(v);st.appendChild(c);
   });
   const top=await(await fetch(`/api/leaderboard?test_type=${encodeURIComponent(S.type)}&topic=${encodeURIComponent(S.topic)}`)).json();
