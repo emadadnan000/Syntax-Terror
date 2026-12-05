@@ -275,7 +275,7 @@ LEVELS = {
                 {
                     "question": "Should print 3, but it crashes.",
                     "code": ["print(int('3.7'))"],
-                    "answers": ["print(int('3.7'))"],
+                    "answers": ["print(int(float('3.7')))", "print(int(3.7))"],
                 }
             ],
             "loops": [
