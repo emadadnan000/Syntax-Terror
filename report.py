@@ -1,6 +1,3 @@
-# Building and printing a player's report.
-# Steps for every function are in SYNTAX_TERROR_FUNCTION_GUIDE.md.
-
 from cases import LEVELS
 import history
 
@@ -119,6 +116,11 @@ def build_retry_questions(user_attempts):
         if attempt["question"] not in retry:
             retry.append(attempt["question"])
     return retry
+
+
+
+# CODE BELOW IS OUR TESTER FOR PROJECT AND SHOULD NOT BE GRADED 
+# AS THIS WAS DONE TO DEMONSTRATE OUR CODE IS WORKING RIGHT.
 
 
 # -----------------------------------------#

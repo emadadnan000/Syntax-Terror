@@ -2,15 +2,18 @@
 #All game content lives here as dictionaries and lists.
 
 #<--dict multiple-choice-questions-->
-# code key is used for the window code to be displayed in the game.
+
 # options key's value is a list of which each element will be displayed as an option of MCQ.
 # answer serves as key holding the value number on which the correct answer lies on options index.
+# code key is used for the window code to be displayed in the game. [In loops and nested loops and list]
 
 #<--dict debug-->
+
 # code key is used to display code in the game.
 # answers hold the list of one or more than one possibilities of correct answer.
 
 #<--dict interrogation-->
+
 # code holds the list that will be shown in the display window 
 # answers hold the answer to that question, the data type is string.
 #<-------------------------------------------------------------------------------------------------->
@@ -26,7 +29,7 @@ LEVELS = {
             "data types": [
                 {
                     "question": "Which of these is a string?",
-                    "options": [42, 4.2, "42", True],
+                    "options": [42, 4.2, "'42'", True],
                     "answer": 2,
                     "hint": "Think about how we write dialogues.",
                 },
@@ -58,7 +61,7 @@ LEVELS = {
                 },
                 {
                     "question": "What does '3' * 3 give?",
-                    "options": ["333", "9", "An error", 9],
+                    "options": ["333", "'9'", "An error", 9],
                     "answer": 0,
                     "hint": "String repetition.",
                 },
@@ -173,6 +176,16 @@ LEVELS = {
                     "answer": 1,
                 },
                 {
+                    "question": "What is len([1,2,4])?",
+                    "options": [3,4,5,1],
+                    "answer": 0,
+                },
+                {
+                    "question": "What is len([1])?",
+                    "options": [3,4,5,1],
+                    "answer": 3,
+                },
+                {
                     "question": "What is len([1,2,3,4])?",
                     "options": [3,4,5,1],
                     "answer": 1,
@@ -257,7 +270,7 @@ LEVELS = {
                 {
                     "question": "Should print 12, but it prints 3333. Fix the last line.",
                     "code": ["a = '3'", "b = '4'", "print(a*b)"],
-                    "answers" : ["print(int(a) * b)"],
+                    "answers" : ["print(int(a) * int(b))"],
                 },
                 {
                     "question": "Should print nothing, because is_ready is False, but it prints Go!."
@@ -287,7 +300,7 @@ LEVELS = {
                 },
                 {
                     "question": "Should print 0,1,2. But it crashes. Fix the first line.",
-                    "code": ["for i in range(3):", "    print(i)"],
+                    "code": ["for i in range(3)", "    print(i)"],
                     "answers": ["for i in range(3):"],
                 },
                 {
@@ -342,18 +355,18 @@ LEVELS = {
             "nested loops and lists": [
                 {
                     "question": "Should print mango, but it crashes.",
-                    "code": ["fruits['apple', 'mango']", "print(fruits[2])"],
+                    "code": ["fruits = ['apple', 'mango']", "print(fruits[2])"],
                     "answers": ["print(fruits[1])", "print(fruits[-1])"],
                 },
                 {
                     "question": "Should add to 4 to the list, but it crashes. Fix the second line.",
                     "code": ["num = [1,2,3]", "num.add(4)"],
-                    "answers": ["nums.append(4)"],
+                    "answers": ["num.append(4)"],
                 },
                 {
                     "question": "Should print 3, but it crashes. Fix the second line.",
-                    "code": ["num = [1,2,3]", "print(len(num))"],
-                    "answers": ["print(len[nums])"],
+                    "code": ["num = [1,2,3]", "print(len[num])"],
+                    "answers": ["print(len(num))"],
                 },
                 {
                     "question": "Should print 3 rows of 3 stars, but it prints one long row of 9."
@@ -366,7 +379,7 @@ LEVELS = {
                 {
                     "question": "Should print 3, but it crashes.",
                     "code": ["grid=[[1,2],[3,4]]","print(grid[2][0])"],
-                    "answers": ["print(gride[1][0])"],
+                    "answers": ["print(grid[1][0])"],
                 },
                 {
                     "question": "Should print 4,5,6, but it crashes at the end. Fix the second line.",
@@ -390,9 +403,9 @@ LEVELS = {
                     "answers": ["total += n", "total = total + n"],
                 },
                 {
-                    "question": "Should print [[1,0],[0,0]], but both rows change.Fix the loop line.",
-                    "code": ["grid = []", "for ch in grid:","    grid.append([0]*2)"],
-                    "answers": ["for i in range(2):"],
+                    "question": "Should print 1, but it crashes.",
+                    "code": ["grid=[[1,2],[3,4]]","print(grid[2][0])"],
+                    "answers": ["print(grid[0][0])"],
                 },
                 {
                     "question": "It should remove all even numbers. Fix the loop line.",
@@ -456,7 +469,7 @@ LEVELS = {
                 {
                     "question": "What does this code prints?",
                     "code": ["a='7'", "b=int(a)+1", "print(a+str(b))"],
-                    "answer": "78",
+                    "answers": "78",
                 },
                 {
                     "question": "What does this code output?",
@@ -565,7 +578,7 @@ LEVELS = {
                         "    for j in range(2):",
                         "        print(i, j)",
                     ],
-                    "answers": ["0 0 0 1 1 0 1 1"],
+                    "answers": "0 0 0 1 1 0 1 1",
                 },
                 {
                     "question": "What does this code output?",
@@ -623,8 +636,13 @@ MEMES = {
 }
 
 
+
+
+
+# CODE BELOW IS OUR TESTER FOR PROJECT AND SHOULD NOT BE GRADED. 
+# AS THIS WAS DONE TO DEMONSTRATE OUR CODE IS WORKING RIGHT.
 # -----------------------------------------#
-# TESTING YOUR CODE                        #
+# TESTING OUR CODE                         #
 # -----------------------------------------#
 # The code below runs only when this file is executed directly.
 if __name__ == "__main__":
@@ -635,12 +653,47 @@ if __name__ == "__main__":
     # ----------------------------------------------#
     print("Levels:", list(LEVELS.keys()))
     # Should print:
-    # Levels: ['lineup', 'debug', 'output'] (or all configured level keys)
+    # Levels: ['multiple-choice-questions', 'debug', 'output']
 
     for lvl, info in LEVELS.items():
-        total_q = sum(len(qs) for qs in info["topics"].values())
-        print(f"{lvl} ({info['title']}): {len(info['topics'])} topics, {total_q} questions")
+        # Count how many questions are inside all the topics for this level
+        total_q = 0
+        for topic_questions in info["topics"].values():
+            total_q += len(topic_questions)
+
+        topic_count = len(info["topics"])
+        print("Level:", lvl, "| Game name:", info["title"])
+        print("  Has", topic_count, "topics and", total_q, "questions in total.")
 
     print("Memes:", list(MEMES.keys()))
     # Should print:
     # Memes: ['meme1', 'meme2', 'meme3', 'meme4', 'meme5']
+
+    #Preview one sample question from each level to see how data is accessed
+    print("\n--- Sample check (making sure I can read questions and answers) ---")
+
+    sample_mcq = LEVELS["multiple-choice-questions"]["topics"]["data types"][0]
+    print("  Sample MCQ:", sample_mcq["question"])
+    print("  Sample MCQ right answer:", sample_mcq["options"][sample_mcq["answer"]])
+    print(sample_mcq)
+    print(sample_mcq["hint"])
+
+    sample_debug = LEVELS["debug"]["topics"]["data types"][0]
+    print("  \nSample Debug:", sample_debug["question"])
+    print("  \nSample Debug accepted answers:", sample_debug["answers"])
+
+    sample_output = LEVELS["output"]["topics"]["data types"][0]
+    print("  \nSample Output:", sample_output["question"], "| Code:", sample_output["code"])
+    print("  \nSample Output answer:", sample_output["answers"])
+
+
+    mcq_question = LEVELS["multiple-choice-questions"]["topics"]["data types"][0]
+    debug_question = LEVELS["debug"]["topics"]["data types"][8]
+    interrogation_question = LEVELS["output"]["topics"]["nested loops and lists"][9]
+    print(mcq_question)
+    print()
+    print(debug_question)
+    print()
+    print(interrogation_question)
+    print()
+    print(MEMES["meme3"])

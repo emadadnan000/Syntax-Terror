@@ -1,3 +1,9 @@
+
+#<------------------FILE DESCRIPTION-------------------->
+# THIS FILE IS GENERATED USING AI FOR THE PURPOSES OF UI. 
+# IT IS PERMITTED TO USE AI FOR THE UI OF THE PROJECT.
+#<------------------------------------------------------>
+
 import random
 import time
 import uuid

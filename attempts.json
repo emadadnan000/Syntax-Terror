@@ -1,0 +1,991 @@
+[
+  {
+    "question": {
+      "question": "Should print nothing, because is_ready is False, but it prints Go!.Fix the first line.",
+      "code": [
+        "is_ready = 'False'",
+        "if is_ready:",
+        "    print('Go!')"
+      ],
+      "answers": [
+        "is_ready = False"
+      ]
+    },
+    "given": "is_ready = False",
+    "correct": true,
+    "seconds": 18.2,
+    "username": "zara123",
+    "test_type": "debug",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Should add 1 to the number user types in, but it fails.",
+      "code": [
+        "total = input('Number:') + 1"
+      ],
+      "answers": [
+        "total = int(input('Number:')) + 1"
+      ]
+    },
+    "given": "total = int(input('Number:')) + 1",
+    "correct": true,
+    "seconds": 20.8,
+    "username": "zara123",
+    "test_type": "debug",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Should print 3, but it prints 3.5.",
+      "code": [
+        "print(7/2)"
+      ],
+      "answers": [
+        "print(7//2)"
+      ]
+    },
+    "given": "print(7//2)",
+    "correct": true,
+    "seconds": 12.3,
+    "username": "zara123",
+    "test_type": "debug",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Should print 10(rounded), but it prints 9. Fix the second line.",
+      "code": [
+        "price = 9.99",
+        "print(int(price))"
+      ],
+      "answers": [
+        "print(round(price))"
+      ]
+    },
+    "given": "print(round(price))",
+    "correct": true,
+    "seconds": 22.5,
+    "username": "zara123",
+    "test_type": "debug",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Should print 8, but crashes.",
+      "code": [
+        "print(\"5\" + 3)"
+      ],
+      "answers": [
+        "print(5+3)",
+        "print(int('5')+3)"
+      ]
+    },
+    "given": "print(5+3)",
+    "correct": true,
+    "seconds": 14.4,
+    "username": "zara123",
+    "test_type": "debug",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Should store the text Zara in name, but it crashes.",
+      "code": [
+        "name: zara"
+      ],
+      "answers": [
+        "name = \"Zara\""
+      ]
+    },
+    "given": "name = \"zara\"",
+    "correct": true,
+    "seconds": 13.0,
+    "username": "zara123",
+    "test_type": "debug",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Should print 3, but it crashes.",
+      "code": [
+        "print(int('3.7'))"
+      ],
+      "answers": [
+        "print(int(float('3.7')))",
+        "print(int(3.7))"
+      ]
+    },
+    "given": "print(round(3.7))",
+    "correct": false,
+    "seconds": 13.5,
+    "username": "zara123",
+    "test_type": "debug",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Should print True, but it prints False.",
+      "code": [
+        "print(0.1 + 0.2 == 0.3)"
+      ],
+      "answers": [
+        "print(round(0.1 + 0.2, 1) == 0.3)"
+      ]
+    },
+    "given": "print((0.1+0.2) == 0.3)",
+    "correct": false,
+    "seconds": 28.4,
+    "username": "zara123",
+    "test_type": "debug",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Should print Age: 15, but it crashes. Fix the line.",
+      "code": [
+        "print(\"Age: \" + 15)"
+      ],
+      "answers": [
+        "print(\"Age: \" + str(15))",
+        "print(\"Age:\", 15)"
+      ]
+    },
+    "given": "print(\"Age: \" + str(15))",
+    "correct": true,
+    "seconds": 28.5,
+    "username": "zara123",
+    "test_type": "debug",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Should print 12, but it prints 3333. Fix the last line.",
+      "code": [
+        "a = '3'",
+        "b = '4'",
+        "print(a*b)"
+      ],
+      "answers": [
+        "print(int(a) * b)"
+      ]
+    },
+    "given": "print(int(a) * int(b))",
+    "correct": false,
+    "seconds": 21.3,
+    "username": "zara123",
+    "test_type": "debug",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Which of these is False?",
+      "options": [
+        "bool(\"False\")",
+        "bool(\" \")",
+        "bool([0])",
+        "bool(0.0)"
+      ],
+      "answer": 3,
+      "hint": "Non-Empty strings, False in quotations and single spaces are True."
+    },
+    "given": "3",
+    "correct": false,
+    "seconds": 3.8,
+    "username": "zara123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What is 7%3?",
+      "options": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "answer": 1,
+      "hint": "Something rhyming with Calculus."
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 26.8,
+    "username": "zara123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What is the type of 3.14?",
+      "options": [
+        "int",
+        "float",
+        "str",
+        "bool"
+      ],
+      "answer": 1,
+      "hint": "What does a seal do on water?"
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 6.2,
+    "username": "zara123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What is 10/4?",
+      "options": [
+        2,
+        2.5,
+        3,
+        2.0
+      ],
+      "answer": 1,
+      "hint": "Two types of divisions."
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 4.8,
+    "username": "zara123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What is int(7.9) + round(2.5)?",
+      "options": [
+        9,
+        10,
+        9.5,
+        true
+      ],
+      "answer": 0,
+      "hint": "int gives whole number and round halves to thenearest even number."
+    },
+    "given": "1",
+    "correct": true,
+    "seconds": 6.1,
+    "username": "zara123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Which of these is a string?",
+      "options": [
+        42,
+        4.2,
+        "42",
+        true
+      ],
+      "answer": 2,
+      "hint": "Think about how we write dialogues."
+    },
+    "given": "3",
+    "correct": true,
+    "seconds": 9.3,
+    "username": "zara123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Which line turns the text '9' into a number?",
+      "options": [
+        "str('9')",
+        "int('9')",
+        "print('9')",
+        "convert_to_int('9')"
+      ],
+      "answer": 1,
+      "hint": "Built-in helpers."
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 10.7,
+    "username": "zara123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What does print(type(True+True)) shows?",
+      "options": [
+        "<class 'bool'>",
+        "<class 'int'>",
+        "<class 'str'>",
+        "Error"
+      ],
+      "answer": 1,
+      "hint": "God help those who study hard, and think even harder."
+    },
+    "given": "1",
+    "correct": false,
+    "seconds": 15.3,
+    "username": "zara123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What does 0.1 + 0.2 == 0.3 gives?",
+      "options": [
+        true,
+        false,
+        "Error",
+        null
+      ],
+      "answer": 1,
+      "hint": "Think of comparison operators."
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 6.9,
+    "username": "zara123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What does '3' * 3 give?",
+      "options": [
+        "333",
+        "9",
+        "An error",
+        9
+      ],
+      "answer": 0,
+      "hint": "String repetition."
+    },
+    "given": "1",
+    "correct": true,
+    "seconds": 4.9,
+    "username": "zara123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Which of these is a string?",
+      "options": [
+        42,
+        4.2,
+        "'42'",
+        true
+      ],
+      "answer": 2,
+      "hint": "Think about how we write dialogues."
+    },
+    "given": "3",
+    "correct": true,
+    "seconds": 4.7,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What is int(7.9) + round(2.5)?",
+      "options": [
+        9,
+        10,
+        9.5,
+        true
+      ],
+      "answer": 0,
+      "hint": "int gives whole number and round halves to thenearest even number."
+    },
+    "given": "1",
+    "correct": true,
+    "seconds": 4.5,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Which of these is False?",
+      "options": [
+        "bool(\"False\")",
+        "bool(\" \")",
+        "bool([0])",
+        "bool(0.0)"
+      ],
+      "answer": 3,
+      "hint": "Non-Empty strings, False in quotations and single spaces are True."
+    },
+    "given": "4",
+    "correct": true,
+    "seconds": 4.1,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What does 0.1 + 0.2 == 0.3 gives?",
+      "options": [
+        true,
+        false,
+        "Error",
+        null
+      ],
+      "answer": 1,
+      "hint": "Think of comparison operators."
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 4.8,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Which line turns the text '9' into a number?",
+      "options": [
+        "str('9')",
+        "int('9')",
+        "print('9')",
+        "convert_to_int('9')"
+      ],
+      "answer": 1,
+      "hint": "Built-in helpers."
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 5.4,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What does print(type(True+True)) shows?",
+      "options": [
+        "<class 'bool'>",
+        "<class 'int'>",
+        "<class 'str'>",
+        "Error"
+      ],
+      "answer": 1,
+      "hint": "God help those who study hard, and think even harder."
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 6.6,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What is 10/4?",
+      "options": [
+        2,
+        2.5,
+        3,
+        2.0
+      ],
+      "answer": 1,
+      "hint": "Two types of divisions."
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 4.6,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What does '3' * 3 give?",
+      "options": [
+        "333",
+        "'9'",
+        "An error",
+        9
+      ],
+      "answer": 0,
+      "hint": "String repetition."
+    },
+    "given": "1",
+    "correct": true,
+    "seconds": 6.0,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What is the type of 3.14?",
+      "options": [
+        "int",
+        "float",
+        "str",
+        "bool"
+      ],
+      "answer": 1,
+      "hint": "What does a seal do on water?"
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 5.3,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What is 7%3?",
+      "options": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "answer": 1,
+      "hint": "Something rhyming with Calculus."
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 8.1,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Which keyword leaves a loop immediately?",
+      "options": [
+        "continue",
+        "break",
+        "pass",
+        "skip"
+      ],
+      "answer": 1
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 4.8,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "loops"
+  },
+  {
+    "question": {
+      "question": "How many times is 'HI' printed?",
+      "code": [
+        "n=10",
+        "while n>1:",
+        "    n=n//2",
+        "    print('HI')"
+      ],
+      "options": [
+        4,
+        5,
+        3,
+        2
+      ],
+      "answer": 2
+    },
+    "given": "2",
+    "correct": false,
+    "seconds": 22.1,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "loops"
+  },
+  {
+    "question": {
+      "question": "What does range(10,0,-3) gives?",
+      "options": [
+        [
+          10,
+          7,
+          4,
+          1
+        ],
+        [
+          10,
+          7,
+          4
+        ],
+        [
+          9,
+          6,
+          3
+        ],
+        [
+          10,
+          7,
+          4,
+          1,
+          -2
+        ]
+      ],
+      "answer": 0
+    },
+    "given": "1",
+    "correct": true,
+    "seconds": 13.3,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "loops"
+  },
+  {
+    "question": {
+      "question": "What does range(1,4) produce?",
+      "options": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ]
+      ],
+      "answer": 2
+    },
+    "given": "3",
+    "correct": true,
+    "seconds": 9.0,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "loops"
+  },
+  {
+    "question": {
+      "question": "What is printed?",
+      "code": [
+        "for i in range(3):",
+        "    i=i+10",
+        "print(i)"
+      ],
+      "options": [
+        2,
+        12,
+        10,
+        3
+      ],
+      "answer": 1
+    },
+    "given": "4",
+    "correct": false,
+    "seconds": 30.4,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "loops"
+  },
+  {
+    "question": {
+      "question": "Which loop never runs?",
+      "options": [
+        "for i in range(0):",
+        "for i in range(1):",
+        "for i in range(-1,0):",
+        "while True:"
+      ],
+      "answer": 0
+    },
+    "given": "3",
+    "correct": false,
+    "seconds": 21.5,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "loops"
+  },
+  {
+    "question": {
+      "question": "How many times does print run?",
+      "code": [
+        "x = 5",
+        "while x > 0:",
+        "    print(x)",
+        "    x -= 2"
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "answer": 1
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 33.3,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "loops"
+  },
+  {
+    "question": {
+      "question": "How many times does a loop over range(4)?",
+      "options": [
+        3,
+        4,
+        5,
+        "Forever"
+      ],
+      "answer": 1
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 19.0,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "loops"
+  },
+  {
+    "question": {
+      "question": "What does continue do inside a loop?",
+      "options": [
+        "Ends the loop",
+        "Skips the rest of this round and goes to the next",
+        "Restarts the program",
+        "Nothing"
+      ],
+      "answer": 1
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 7.3,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "loops"
+  },
+  {
+    "question": {
+      "question": "What is total at the end?",
+      "code": [
+        "total = 0",
+        "for i in range(1,6):",
+        "    if i % 2 == 0:",
+        "        continue",
+        "    total += i"
+      ],
+      "options": [
+        9,
+        15,
+        6,
+        8
+      ],
+      "answer": 0
+    },
+    "given": "3",
+    "correct": false,
+    "seconds": 20.2,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "loops"
+  },
+  {
+    "question": {
+      "question": "What is int(7.9) + round(2.5)?",
+      "options": [
+        9,
+        10,
+        9.5,
+        true
+      ],
+      "answer": 0,
+      "hint": "int gives whole number and round halves to thenearest even number."
+    },
+    "given": "1",
+    "correct": true,
+    "seconds": 28.2,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What does 0.1 + 0.2 == 0.3 gives?",
+      "options": [
+        true,
+        false,
+        "Error",
+        null
+      ],
+      "answer": 1,
+      "hint": "Think of comparison operators."
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 10.7,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Which of these is a string?",
+      "options": [
+        42,
+        4.2,
+        "'42'",
+        true
+      ],
+      "answer": 2,
+      "hint": "Think about how we write dialogues."
+    },
+    "given": "3",
+    "correct": true,
+    "seconds": 15.0,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What is 7%3?",
+      "options": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "answer": 1,
+      "hint": "Something rhyming with Calculus."
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 7.8,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Which line turns the text '9' into a number?",
+      "options": [
+        "str('9')",
+        "int('9')",
+        "print('9')",
+        "convert_to_int('9')"
+      ],
+      "answer": 1,
+      "hint": "Built-in helpers."
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 6.5,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "Which of these is False?",
+      "options": [
+        "bool(\"False\")",
+        "bool(\" \")",
+        "bool([0])",
+        "bool(0.0)"
+      ],
+      "answer": 3,
+      "hint": "Non-Empty strings, False in quotations and single spaces are True."
+    },
+    "given": "4",
+    "correct": true,
+    "seconds": 5.5,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What is 10/4?",
+      "options": [
+        2,
+        2.5,
+        3,
+        2.0
+      ],
+      "answer": 1,
+      "hint": "Two types of divisions."
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 3.6,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What does print(type(True+True)) shows?",
+      "options": [
+        "<class 'bool'>",
+        "<class 'int'>",
+        "<class 'str'>",
+        "Error"
+      ],
+      "answer": 1,
+      "hint": "God help those who study hard, and think even harder."
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 4.1,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What is the type of 3.14?",
+      "options": [
+        "int",
+        "float",
+        "str",
+        "bool"
+      ],
+      "answer": 1,
+      "hint": "What does a seal do on water?"
+    },
+    "given": "2",
+    "correct": true,
+    "seconds": 4.1,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  },
+  {
+    "question": {
+      "question": "What does '3' * 3 give?",
+      "options": [
+        "333",
+        "'9'",
+        "An error",
+        9
+      ],
+      "answer": 0,
+      "hint": "String repetition."
+    },
+    "given": "1",
+    "correct": true,
+    "seconds": 7.4,
+    "username": "zainab123",
+    "test_type": "multiple-choice-questions",
+    "topic": "data types"
+  }
+]
