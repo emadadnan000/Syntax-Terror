@@ -20,7 +20,7 @@ def clean(text):
     return text
 
 
-#Return True if the player's choice (typed as 1-4) matches
+# Return True if the player's choice (typed as 1-4) matches
 #question["answer"]. Remember the answer starts at 0.
 
 def check_mcq(question, choice):
@@ -33,7 +33,7 @@ def check_mcq(question, choice):
     return False
 
 
-#Return True if the cleaned answer matches any cleaned
+# Return True if the cleaned answer matches any cleaned
 #item in question["answers"]. Used by debug and output.
 
 def check_typed(question, player_answer):
@@ -108,7 +108,10 @@ def show_tiles(total, revealed):
     for start in range(0, total, TILES_PER_ROW):
         line = ""
         for position in range(start, min(start + TILES_PER_ROW, total)):
-            line += "[ ] " if position < revealed else "[#] "
+            if position < revealed:
+                line += "[ ] "
+            else:
+                line += "[#] "
         print(line)
 
 

@@ -183,10 +183,11 @@ def board():
     topic = request.args.get("topic")
     scores = leaderboard.sort_scores(leaderboard.load_scores())
     if test_type and topic:
-        scores = [
-            s for s in scores
-            if s.get("test_type") == test_type and s.get("topic") == topic
-        ]
+        filtered = []
+        for s in scores:
+            if s.get("test_type") == test_type and s.get("topic") == topic:
+                filtered.append(s)
+        scores = filtered
     return jsonify(scores[:10])
 
 
@@ -212,18 +213,21 @@ def api_report():
     attempts = history.get_user_attempts(username)
     counts = report.count_results(attempts)
     weakest = report.find_weakest(counts)
-    mistakes = [
-        {
+    mistakes = []
+    for m in report.list_mistakes(attempts)[:10]:
+        mistakes.append({
             "question": m["question"].get("question", ""),
             "code": m["question"].get("code", []),
             "given": m["given"],
             "correct": report.correct_answer_text(m["question"]),
-        }
-        for m in report.list_mistakes(attempts)[:10]
-    ]
+        })
+    correct_total = 0
+    for a in attempts:
+        if a.get("correct"):
+            correct_total += 1
     return jsonify({
         "attempts": len(attempts),
-        "correct": sum(1 for a in attempts if a.get("correct")),
+        "correct": correct_total,
         "counts": counts,
         "weakest": weakest,
         "mistakes": mistakes,

@@ -106,7 +106,10 @@ if __name__ == "__main__":
         add_score("carol", "debug", "strings", 300)
 
         scores = load_scores()
-        print([s["name"] for s in sort_scores(scores)])
+        names = []
+        for s in sort_scores(scores):
+            names.append(s["name"])
+        print(names)
         # Should print:
         # ['carol', 'bob', 'alice']
 
