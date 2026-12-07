@@ -3,3 +3,5 @@ __pycache__/
 score.json
 users.json
 attempts.json
+__pycache__/cases.cpython-314.pyc
+__pycache__/leaderboard.cpython-314.pyc

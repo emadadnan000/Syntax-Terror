@@ -1,12 +1,31 @@
+#<-------------------------FILE DESCRIPTION----------------------------------------->
+# This file reads one player's saved attempts and turns them into a report:
+#  how many they answered and got right, accuracy for every topic,
+#  the weakest area, and the latest mistakes.
+#  It also holds correct_answer_text, which game.py
+#  uses to show the right answer after a wrong one.
+
+# from cases import LEVELS imports the big dictionary of questions.
+# The report only uses it to find the friendly title of a test type, like "Line-Up".
+
+# import history lets this file call history.get_user_attempts(...).
+# The pattern is module name, dot, function name.
+
+# MIN_ANSWERS = 3 is how many answers a topic needs before
+# it can be called the weakest (one lucky or unlucky answer proves nothing).
+# MAX_MISTAKES = 5 is how many mistakes the report prints.
+#<---------------------------------------------------------------------------------->
+
 from cases import LEVELS
 import history
 
 MIN_ANSWERS = 3
 MAX_MISTAKES = 5
 
-
+#This function it counts, for every test type and topic,
+# how many answers were correct and how many were given.
+#Return {test_type: {topic: {"correct": n, "total": n}}}
 def count_results(user_attempts):
-    """Return {test_type: {topic: {"correct": n, "total": n}}}."""
     counts = {}
     for attempt in user_attempts:
         test_type = attempt["test_type"]

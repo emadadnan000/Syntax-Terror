@@ -27,25 +27,34 @@ def load_attempts():
 #This function takes the answers from one finished set,
 # adds who played and what they played, and adds them to the saved file.
 def save_attempts(username, test_type, topic, attempts):
+    #do nothing if the list is empty (the player left before answering)
     if not attempts:
         return
+    #reads what is already saved.
     saved = load_attempts()
+    #Go through one attempt at a time ..looping
     for attempt in attempts:
+        #makes a copy of the dictionary.
+        # We do this so adding keys does not change 
+        #the original list that the caller still holds.
         entry = dict(attempt)
         entry["username"] = username
         entry["test_type"] = test_type
         entry["topic"] = topic
         saved.append(entry)
+        #open the file and write the whole list.
     with open(ATTEMPTS_FILE, "w") as file:
         json.dump(saved, file, indent=2)
 
 
+#Return only this user's attempts, oldest first.
 def get_user_attempts(username):
-    """Return only this user's attempts, oldest first."""
     mine = []
-    for attempt in load_attempts():
+    for attempt in load_attempts(): #go thru every saved attempt
+        #return the value of the key or None 
+        #if key is missing it avaoids a crash on the old record w/ no username.
         if attempt.get("username") == username:
-            mine.append(attempt)
+            mine.append(attempt) #keeps the matching one
     return mine
 
 
