@@ -12,7 +12,7 @@
 # The pattern is module name, dot, function name.
 
 # MIN_ANSWERS = 3 is how many answers a topic needs before
-# it can be called the weakest (one lucky or unlucky answer proves nothing).
+# it can be called the weakest.
 # MAX_MISTAKES = 5 is how many mistakes the report prints.
 #<---------------------------------------------------------------------------------->
 
@@ -27,47 +27,52 @@ MAX_MISTAKES = 5
 #Return {test_type: {topic: {"correct": n, "total": n}}}
 def count_results(user_attempts):
     counts = {}
+    #handles one attempt at a time.
     for attempt in user_attempts:
+        #read two values out of attempt dict into short names.
         test_type = attempt["test_type"]
         topic = attempt["topic"]
-        if test_type not in counts:
-            counts[test_type] = {}
-        if topic not in counts[test_type]:
-            counts[test_type][topic] = {"correct": 0, "total": 0}
-        counts[test_type][topic]["total"] += 1
+        if test_type not in counts: #if we meet this test type for the first time.
+            counts[test_type] = {}  #create an empty inner dictionary for it.
+        if topic not in counts[test_type]: #first time we meet this topic inside that test type.
+            counts[test_type][topic] = {"correct": 0, "total": 0} #creates a tally that starts at zero.
+        counts[test_type][topic]["total"] += 1 #Every attempt counts toward the total.
         if attempt["correct"]:
             counts[test_type][topic]["correct"] += 1
 
-    return counts
+    return counts #finished tally returns.
 
 
+#Return (test_type, topic, accuracy) of the weakest area,
+# or None if no topic has enough answers.
 def find_weakest(counts):
-    """Return (test_type, topic, accuracy) of the weakest area,
-    or None if no topic has enough answers."""
     weakest = None
-    for test_type in counts:
-        for topic in counts[test_type]:
-            result = counts[test_type][topic]
-            if result["total"] < MIN_ANSWERS:
+    for test_type in counts: #outer loop over test types.
+        for topic in counts[test_type]: #inner loop over the toopic of testtypes.
+            result = counts[test_type][topic] #tally for this topic
+            if result["total"] < MIN_ANSWERS: #skip topics w/ fewer than 3 answers 
                 continue
 
-            accuracy = result["correct"]/result["total"]
-            if weakest is None or accuracy < weakest[2]:
+            accuracy = result["correct"]/result["total"] #gives a decimal between 0 and 1
+            if weakest is None or accuracy < weakest[2]: #weakest[2] is accuracy.
                 weakest = (test_type, topic, accuracy)
 
     return weakest
 
+#Return the wrong attempts, newest first.
 def list_mistakes(user_attempts):
-    """Return the wrong attempts, newest first."""
     mistakes = []
-    for attempt in reversed(user_attempts):
+    for attempt in reversed(user_attempts): #attempts saved oldest first so loops backwards.
         if not attempt["correct"]:
             mistakes.append(attempt)
     return mistakes
 
+#Return the right answer of any question as text we can print.
 def correct_answer_text(question):
-    """Return the right answer of any question as text."""
-    if "options" in question:
+    if "options" in question: #only mcq has options key
+        #a= position of correct option
+        #b = option at that position
+        #turns into text b/c some options are numbers.
         return str(question["options"][question["answer"]])
     answers = question.get("answers", question.get("answer", ""))
     if isinstance(answers, list):
@@ -75,15 +80,15 @@ def correct_answer_text(question):
     return str(answers)
 
 
+#it turns a key like "debug" into the friendly title "Case Files".
 def title_of(test_type):
-    """Friendly name of a test type, e.g. 'Line-Up'."""
     if test_type in LEVELS:
         return LEVELS[test_type]["title"]
-    return test_type
+    return test_type #key unknown return unchanged.
 
 
+#it prints the accuracy of every topic, grouped under its test type.
 def print_topic_lines(counts):
-    """Print accuracy for every topic (nested loops)."""
     for test_type in counts:
         print(title_of(test_type))
         for topic in counts[test_type]:
@@ -94,9 +99,9 @@ def print_topic_lines(counts):
 
             
 
+#Print totals, accuracy per topic, the weakest area and
+#the latest mistakes. Basically whole report for one player.
 def show_report(username):
-    """Print totals, accuracy per topic, the weakest area and
-    the latest mistakes."""
     attempts = history.get_user_attempts(username)
     print(f"\n-----Report for {username}------")
     if not attempts:
@@ -127,9 +132,10 @@ def show_report(username):
         print(f"     Correct:   {correct_answer_text(question)}")
 
 
+#an optional bonus that returns 
+#the questions the player got wrong, 
+#once each, so they could be played again.
 def build_retry_questions(user_attempts):
-    """OPTIONAL: return the original question dictionaries the
-    player got wrong, ready to pass to run_set."""
     retry = []
     for attempt in list_mistakes(user_attempts):
         if attempt["question"] not in retry:
