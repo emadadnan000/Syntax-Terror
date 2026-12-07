@@ -58,6 +58,8 @@ def show_leaderboard(scores, test_type, topic):
         rank += 1
 
 
+# CODE BELOW IS OUR TESTER FOR PROJECT AND SHOULD NOT BE GRADED 
+# AS THIS WAS DONE TO DEMONSTRATE OUR CODE IS WORKING RIGHT.
 # -----------------------------------------#
 # TESTING YOUR CODE                        #
 # -----------------------------------------#

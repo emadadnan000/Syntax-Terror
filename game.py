@@ -37,18 +37,6 @@ def check_mcq(question, choice):
 #item in question["answers"]. Used by debug and output.
 
 def check_typed(question, player_answer):
-    # player_input = clean(player_answer)
-    # if isinstance(question["answers"], list) == True:
-    #     for i in range(len(question["answers"])):
-    #         check_with = clean(question["answers"][i])
-    #         if check_with == player_input:
-    #             return True
-    #     return False
-    # elif isinstance(question["answers"], str) == True:
-    #     if clean(question["answers"]) == player_input:
-    #         return True
-    #     else:
-    #         return False
     player_input = clean(player_answer)
     accepted = question.get("answers", question.get("answer", []))
     if isinstance(accepted, list):
@@ -254,6 +242,12 @@ def main():
             return
         else:
             print("Please enter a number from the list.")
+
+
+
+# CODE BELOW IS OUR TESTER FOR PROJECT AND SHOULD NOT BE GRADED 
+# AS THIS WAS DONE TO DEMONSTRATE OUR CODE IS WORKING RIGHT.
+
 
 
 # -----------------------------------------#

@@ -1,6 +1,3 @@
-# Registering and logging in players.
-# Steps for every function are in SYNTAX_TERROR_FUNCTION_GUIDE.md.
-
 import json
 import hashlib
 
@@ -100,6 +97,10 @@ def login_menu():
         else:
             print("Please enter a number from the list.")
 
+
+
+# CODE BELOW IS OUR TESTER FOR PROJECT AND SHOULD NOT BE GRADED 
+# AS THIS WAS DONE TO DEMONSTRATE OUR CODE IS WORKING RIGHT.
 
 # -----------------------------------------#
 # TESTING YOUR CODE                        #

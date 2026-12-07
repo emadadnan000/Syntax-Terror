@@ -1,5 +1,3 @@
-# Saving and loading every answer a player gives (attempts).
-# Steps for every function are in SYNTAX_TERROR_FUNCTION_GUIDE.md.
 import json
 ATTEMPTS_FILE = "attempts.json"
 
@@ -43,6 +41,10 @@ def get_user_attempts(username):
             mine.append(attempt)
     return mine
 
+
+
+# CODE BELOW IS OUR TESTER FOR PROJECT AND SHOULD NOT BE GRADED 
+# AS THIS WAS DONE TO DEMONSTRATE OUR CODE IS WORKING RIGHT.
 
 # -----------------------------------------#
 # TESTING YOUR CODE                        #
