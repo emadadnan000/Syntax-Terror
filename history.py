@@ -1,25 +1,32 @@
+#<------------------------FILE DESCRIPTION------------------------->
+#This file remembers every answer a logged in player gives,
+#in attempts.json, so the report can be built later.
+#<----------------------------------------------------------------->
+
 import json
 ATTEMPTS_FILE = "attempts.json"
 
-
+#This function returns the list of saved attempts,
+#  or an empty list if there is no usable file.
 def load_attempts():
-    """Return the list of saved attempts. [] if no usable file."""
     try:
         with open(ATTEMPTS_FILE, "r") as file:
             content = file.read().strip()
+            #handling an empty file
             if not content:
                 return []
+            #converts JSON text into python data.
             attempts = json.loads(content)
-    except (OSError, json.JSONDecodeError):
+    except (OSError, json.JSONDecodeError): #covers missing unreadble, damaged text
         return []
     if not isinstance(attempts, list):
         return []
     return attempts
 
 
+#This function takes the answers from one finished set,
+# adds who played and what they played, and adds them to the saved file.
 def save_attempts(username, test_type, topic, attempts):
-    """Add the username, test type and topic to each attempt,
-    then add them all to the saved file."""
     if not attempts:
         return
     saved = load_attempts()
@@ -42,9 +49,6 @@ def get_user_attempts(username):
     return mine
 
 
-
-# CODE BELOW IS OUR TESTER FOR PROJECT AND SHOULD NOT BE GRADED 
-# AS THIS WAS DONE TO DEMONSTRATE OUR CODE IS WORKING RIGHT.
 
 # -----------------------------------------#
 # TESTING YOUR CODE                        #

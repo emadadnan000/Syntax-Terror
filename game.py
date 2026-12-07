@@ -245,10 +245,6 @@ def main():
 
 
 
-# CODE BELOW IS OUR TESTER FOR PROJECT AND SHOULD NOT BE GRADED 
-# AS THIS WAS DONE TO DEMONSTRATE OUR CODE IS WORKING RIGHT.
-
-
 
 # -----------------------------------------#
 # TESTING YOUR CODE                        #

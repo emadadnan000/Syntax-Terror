@@ -1,3 +1,16 @@
+#<---------------------FILE DESCRIPTION---------------------------------->
+#This file creates accounts and checks logins, 
+# and it never stores a password as typed, only a scrambled version.
+
+#import json handles the users file, 
+#and import hashlib brings Python's hashing tools.
+
+#USERS_FILE = "users.json", MIN_NAME = 3 and MIN_PASSWORD = 4 
+#are constants: the file name and the shortest allowed name and password.
+#<----------------------------------------------------------------------->
+
+
+
 import json
 import hashlib
 
@@ -5,10 +18,9 @@ USERS_FILE = "users.json"
 MIN_NAME = 3
 MIN_PASSWORD = 4
 
-
+#Return a dictionary of username -> stored password.
+#Return {} if the file is missing, empty or damaged.
 def load_users():
-    """Return a dictionary of username -> stored password.
-    Return {} if the file is missing, empty or damaged."""
     try:
         with open(USERS_FILE, "r") as file:
             content = file.read().strip()
@@ -21,20 +33,19 @@ def load_users():
         return {}
     return users
 
-
+#Write the whole users dictionary to USERS_FILE.
 def save_users(users):
-    """Write the whole users dictionary to USERS_FILE."""
     with open(USERS_FILE, "w") as file:
         json.dump(users, file, indent = 2)
 
-
+#Return the scrambled (hashed) text of a password.
 def scramble_password(password):
-    """Return the scrambled (hashed) text of a password."""
     return hashlib.sha256(password.encode("utf-8")).hexdigest()
 
+
+#Return an error message if the details are not allowed,
+# or if they are fine.
 def check_new_account(username, password, users):
-    """Return an error message if the details are not allowed,
-    or "" if they are fine."""
     if len(username) < MIN_NAME:
         return f"Username needs at least {MIN_NAME} characters."
     if " " in username:
@@ -48,9 +59,8 @@ def check_new_account(username, password, users):
             return "That username is already taken."
     return ""
 
-
+#Create an account. Return (True or False, message).
 def register(username, password):
-    """Create an account. Return (True or False, message)."""
     username = username.strip()
     users = load_users()
     problem = check_new_account(username, password, users)
@@ -61,23 +71,25 @@ def register(username, password):
     return True, "Account Created!."
 
 
+#Check a login. Return (True or False, message).
 def login(username, password):
-    """Check a login. Return (True or False, message)."""
     username = username.strip()
     users = load_users()
     if username not in users or users[username] != scramble_password(password):
         return False, "Wrong username or password."
     return True, "Welcome back, "+ username+"!"
 
+
+#Ask for a username and password. Return them as a pair.
 def ask_details():
-    """Ask for a username and password. Return them as a pair."""
     username = input("Username: ").strip()
     password = input("Password: ")
     return username, password
 
+
+#Show Register / Login / Guest until one works.
+#Return the username to use for this session.
 def login_menu():
-    """Show Register / Login / Guest until one works.
-    Return the username to use for this session."""
     while True:
         print("\n1, Register")
         print("2, Login")
@@ -97,10 +109,6 @@ def login_menu():
         else:
             print("Please enter a number from the list.")
 
-
-
-# CODE BELOW IS OUR TESTER FOR PROJECT AND SHOULD NOT BE GRADED 
-# AS THIS WAS DONE TO DEMONSTRATE OUR CODE IS WORKING RIGHT.
 
 # -----------------------------------------#
 # TESTING YOUR CODE                        #
