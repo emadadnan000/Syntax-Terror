@@ -4,6 +4,8 @@ Syntax Terror is a Python quiz game for practicing core programming concepts. It
 
 The project supports both a command-line interface and a browser-based Flask interface.
 
+## **Play the game:** [https://emadadnan789.pythonanywhere.com](https://emadadnan789.pythonanywhere.com)
+
 ## Game modes
 
 - **Line-Up**: multiple-choice questions
